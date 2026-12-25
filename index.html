@@ -16,7 +16,7 @@ header{position:sticky;top:0;z-index:10;background:rgba(10,14,23,.92);backdrop-f
 .nav nav a:hover{color:#fff}
 .btn{display:inline-block;background:var(--gold);color:#141414;font-weight:800;padding:12px 20px;border-radius:10px}
 .btn.ghost{background:transparent;color:#fff;border:1px solid var(--line)}
-.hero{max-width:1180px;margin:auto;padding:72px 20px 40px;text-align:center}
+.hero{max-width:none;margin:0;padding:110px 20px 90px;text-align:center;background:linear-gradient(rgba(10,14,23,.55),rgba(10,14,23,.88)),url(img/classics.webp) center/cover no-repeat}.hero>*{max-width:900px;margin-left:auto;margin-right:auto}.card img{width:100%;height:220px;object-fit:cover;border-radius:12px;margin-bottom:18px}.banner{background:var(--gold);color:#141414;text-align:center;font-weight:900;letter-spacing:.08em;padding:10px}
 .eyebrow{color:var(--gold);font-weight:800;letter-spacing:.22em;text-transform:uppercase;font-size:13px}
 h1{font-size:clamp(40px,7vw,76px);line-height:1.02;margin:16px 0}
 h1 em{color:var(--gold);font-style:normal}
@@ -47,31 +47,31 @@ footer{border-top:1px solid var(--line);color:var(--muted)}
 </style>
 </head>
 <body>
-<header><div class="nav">
+<div class="banner">FREE DELIVERY WITHIN 500 MILES · PAY SECURELY THROUGH STRIPE</div><header><div class="nav">
 <div class="logo">TAPE BRIDGE <span>CLASSICS</span></div>
 <nav><a href="#classics">Classics</a><a href="#rvs">RVs</a><a href="#stages">Stages</a><a href="#lot">The Lot</a><a href="#sell">Contact</a></nav>
 <a class="btn" href="#sell">Contact Us</a>
 </div></header>
 
 <section class="hero">
-<div class="eyebrow">Classic Cars · Used RVs · Used Stages</div>
+<div class="eyebrow">Classic Cars. RVs. Mobile Stages.</div>
 <h1>Our machines.<br><em>Our inventory.</em> Real prices.</h1>
 <p class="sub">Tape Bridge Classics is the marketplace for classic cars, used RVs, and used mobile stages — every unit is ours before it hits the lot.</p>
 <p style="color:var(--gold);font-weight:900;font-size:20px;margin:0 0 22px">FREE DELIVERY WITHIN 500 MILES</p><div class="cta"><a class="btn" href="#lot">Browse the Lot</a><a class="btn ghost" href="#sell">Ask About Inventory</a></div>
 </section>
 
 <section class="sections">
-<article class="card" id="classics"><div class="tag">Section 01</div><h2>Classics</h2>
+<article class="card" id="classics"><img src="img/classics.webp" alt="Classic car for sale"><div class="tag">Section 01</div><h2>Classics</h2>
 <p>Muscle, chrome, and Sunday drivers — classic cars from owners across the United States.</p>
 <ul><li>Our own verified inventory</li><li>Photos, specs &amp; honest condition notes</li><li>Direct buyer inquiries</li></ul>
 <a class="btn ghost" href="#lot">See Inventory</a></article>
 
-<article class="card" id="rvs"><div class="tag">Section 02</div><h2>Used RVs</h2>
+<article class="card" id="rvs"><img src="img/rvs.webp" alt="Used RV motorhome for sale"><div class="tag">Section 02</div><h2>Used RVs</h2>
 <p>Motorhomes, travel trailers, and fifth wheels ready for the next road trip.</p>
 <ul><li>Year, mileage &amp; floorplan up front</li><li>Location on every listing</li><li>Secure payment through Stripe</li></ul>
 <a class="btn ghost" href="#lot">See Inventory</a></article>
 
-<article class="card" id="stages"><div class="tag">Section 03</div><h2>Used Stages</h2>
+<article class="card" id="stages"><img src="img/stages.webp" alt="Used mobile stage trailer for sale"><div class="tag">Section 03</div><h2>Used Stages</h2>
 <p>Mobile stages for festivals, churches, cities, and production companies — including Stageline SL100 and Apex models.</p>
 <ul><li>2018-and-up units wanted</li><li>Inspection &amp; title status listed</li><li>Secure payment through Stripe</li></ul>
 <a class="btn ghost" href="#lot">See Inventory</a></article>
