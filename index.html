@@ -20,7 +20,7 @@ nav a:hover{color:#fff}
 .banner b{font-family:"Barlow Condensed";font-size:24px;font-weight:700;text-transform:uppercase}
 .banner span{font-weight:600;font-size:18px}
 @media(max-width:640px){.banner b{font-size:20px;display:block}.banner span{font-size:16px}.banner i{display:none}}
-.hero{position:relative;overflow:hidden;background:linear-gradient(to top,#0a0a0c,rgba(10,10,12,.35),rgba(10,10,12,.55)),url(img/classics.webp) center 38%/cover no-repeat}
+.hero{position:relative;overflow:hidden;background:linear-gradient(to top,#0a0a0c,rgba(10,10,12,.35),rgba(10,10,12,.55)),url(img/classics-real.jpg) center 38%/cover no-repeat}
 .hero .wrap{padding-top:112px;padding-bottom:56px}
 @media(max-width:640px){.hero .wrap{padding-top:80px}}
 .eyebrow{font-family:"Barlow Condensed";font-size:18px;font-weight:600;text-transform:uppercase;letter-spacing:.3em;color:var(--accent2)}
@@ -93,9 +93,9 @@ footer .logo{font-size:18px}
 </div></section>
 
 <div class="wrap"><section class="portals">
-<a class="portal" href="#lot" data-f="Classic Cars"><img src="img/classics.webp" alt="Red classic Ford Mustang coupe in a dark warehouse"><div class="ov"></div><div class="pc"><div class="row"><span class="lab">Classic Cars</span><span class="cnt">0 listed</span></div><div class="tag">Classic automobiles for sale</div></div></a>
-<a class="portal" href="#lot" data-f="RVs"><img src="img/rvs.webp" alt="Large Class A motorhome parked outdoors"><div class="ov"></div><div class="pc"><div class="row"><span class="lab">RVs</span><span class="cnt">0 listed</span></div><div class="tag">Used RVs and motorhomes for sale</div></div></a>
-<a class="portal" href="#lot" data-f="Mobile Stages"><img src="img/stages.webp" alt="Deployed mobile stage trailer in a parking lot"><div class="ov"></div><div class="pc"><div class="row"><span class="lab">Mobile Stages</span><span class="cnt">0 listed</span></div><div class="tag">Used mobile stage trailers for sale</div></div></a>
+<a class="portal" href="#lot" data-f="Classic Cars"><img src="img/classics-real.jpg" alt="Red classic Ford Mustang coupe in a dark warehouse"><div class="ov"></div><div class="pc"><div class="row"><span class="lab">Classic Cars</span><span class="cnt">0 listed</span></div><div class="tag">Classic automobiles for sale</div></div></a>
+<a class="portal" href="#lot" data-f="RVs"><img src="img/rvs-real.jpg" alt="Large Class A motorhome parked outdoors"><div class="ov"></div><div class="pc"><div class="row"><span class="lab">RVs</span><span class="cnt">0 listed</span></div><div class="tag">Used RVs and motorhomes for sale</div></div></a>
+<a class="portal" href="#lot" data-f="Mobile Stages"><img src="img/stages-real.jpg" alt="Deployed mobile stage trailer in a parking lot"><div class="ov"></div><div class="pc"><div class="row"><span class="lab">Mobile Stages</span><span class="cnt">0 listed</span></div><div class="tag">Used mobile stage trailers for sale</div></div></a>
 </section>
 
 <main class="lot" id="lot">
@@ -103,7 +103,7 @@ footer .logo{font-size:18px}
 <div class="filters" id="filters"></div>
 <div class="grid" id="grid"></div>
 
-<section class="contact"><img src="img/stages.webp" alt="Mobile stage deployed and ready for a show"><div class="cc">
+<section class="contact"><img src="img/stages-real.jpg" alt="Mobile stage deployed and ready for a show"><div class="cc">
 <div class="eb">Looking for something specific?</div><h3>Talk to Tape Bridge</h3>
 <p>Every classic, RV, and stage on this lot is Tape Bridge Classics inventory. See one you want — or want us to watch for one — reach out and we will get back to you.</p>
 <div class="free">🚚 Free delivery within 500 miles</div>
@@ -115,9 +115,9 @@ footer .logo{font-size:18px}
 <p>Classic cars · Used RVs · Used mobile stages. Tape Bridge Classics inventory only. Free delivery within 500 miles.</p></footer>
 </main></div>
 <script>
-const cats=[["Classic Cars","img/classics.webp","No classic cars listed yet. New Tape Bridge Classics inventory lands here as it comes in."],
-["RVs","img/rvs.webp","No rvs listed yet. New Tape Bridge Classics inventory lands here as it comes in."],
-["Mobile Stages","img/stages.webp","No mobile stages listed yet. New Tape Bridge Classics inventory lands here as it comes in."]];
+const cats=[["Classic Cars","img/classics-real.jpg","No classic cars listed yet. New Tape Bridge Classics inventory lands here as it comes in."],
+["RVs","img/rvs-real.jpg","No rvs listed yet. New Tape Bridge Classics inventory lands here as it comes in."],
+["Mobile Stages","img/stages-real.jpg","No mobile stages listed yet. New Tape Bridge Classics inventory lands here as it comes in."]];
 let filter="All";
 const filtersEl=document.getElementById('filters'),grid=document.getElementById('grid');
 function render(){
