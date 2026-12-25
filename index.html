@@ -66,7 +66,7 @@ h2{font-family:"Barlow Condensed";font-size:36px;font-weight:700;text-transform:
 .badge{position:absolute;top:12px;left:12px;background:rgba(0,0,0,.7);color:var(--accent2);border-radius:999px;padding:4px 12px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
 .slot .bd{padding:16px}
 .slot .cat{font-family:"Barlow Condensed";font-size:24px;font-weight:700;text-transform:uppercase}
-.slot p{font-size:14px;color:var(--dim);line-height:1.55}
+.price{font-family:"Barlow Condensed";font-size:30px;font-weight:700;color:var(--accent)}.slot p{font-size:14px;color:var(--dim);line-height:1.55}
 .free{margin-top:8px;font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--accent2)}
 .contact{margin-top:64px;border:1px solid var(--border);background:var(--surface);border-radius:24px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr}
 @media(max-width:640px){.contact{grid-template-columns:1fr}}
@@ -89,13 +89,13 @@ footer .logo{font-size:18px}
 <p class="sub">Classic cars, used RVs, and used mobile stages — Tape Bridge Classics inventory, listed with its real location and real price.</p>
 <div class="delivery"><div style="font-size:32px">🚚</div><div><div class="t">Free delivery within 500 miles</div><div class="s">On every classic car, RV, and mobile stage.</div></div></div>
 <form class="search" id="searchForm"><span style="margin-left:8px;color:var(--dim)">⌕</span><input id="q" placeholder="Search make, model, city, seller…"><button type="submit">Search</button></form>
-<div class="chips"><span class="chip">Classic Cars · 0 listed</span><span class="chip">RVs · 0 listed</span><span class="chip">Mobile Stages · 0 listed</span></div>
+<div class="chips"><span class="chip">Classic Cars · 0 listed</span><span class="chip">RVs · 0 listed</span><span class="chip">Mobile Stages · 4 listed</span></div>
 </div></section>
 
 <div class="wrap"><section class="portals">
 <a class="portal" href="#lot" data-f="Classic Cars"><img src="img/classics-real.jpg" alt="Red classic Ford Mustang coupe in a dark warehouse"><div class="ov"></div><div class="pc"><div class="row"><span class="lab">Classic Cars</span><span class="cnt">0 listed</span></div><div class="tag">Classic automobiles for sale</div></div></a>
 <a class="portal" href="#lot" data-f="RVs"><img src="img/rvs-real.jpg" alt="Large Class A motorhome parked outdoors"><div class="ov"></div><div class="pc"><div class="row"><span class="lab">RVs</span><span class="cnt">0 listed</span></div><div class="tag">Used RVs and motorhomes for sale</div></div></a>
-<a class="portal" href="#lot" data-f="Mobile Stages"><img src="img/stages-real.jpg" alt="Deployed mobile stage trailer in a parking lot"><div class="ov"></div><div class="pc"><div class="row"><span class="lab">Mobile Stages</span><span class="cnt">0 listed</span></div><div class="tag">Used mobile stage trailers for sale</div></div></a>
+<a class="portal" href="#lot" data-f="Mobile Stages"><img src="img/stages-real.jpg" alt="Deployed mobile stage trailer in a parking lot"><div class="ov"></div><div class="pc"><div class="row"><span class="lab">Mobile Stages</span><span class="cnt">4 listed</span></div><div class="tag">Used mobile stage trailers for sale</div></div></a>
 </section>
 
 <main class="lot" id="lot">
@@ -124,7 +124,10 @@ function render(){
  filtersEl.innerHTML=["All",...cats.map(c=>c[0])].map(f=>`<button class="fpill ${f===filter?'on':''}" data-f="${f}">${f}</button>`).join('');
  filtersEl.querySelectorAll('button').forEach(b=>b.onclick=()=>{filter=b.dataset.f;render()});
  document.getElementById('lotTitle').textContent=filter==="All"?"On the lot":filter;
- grid.innerHTML=cats.filter(c=>filter==="All"||c[0]===filter).map(c=>`<article class="slot"><div class="ph"><img src="${c[1]}" alt=""><span class="badge">Open listing slot</span></div><div class="bd"><div class="cat">${c[0]}</div><p>${c[2]}</p><div class="free">🚚 Free delivery within 500 miles</div></div></article>`).join('');
+ const stages=[["Stageline SL75","$65,000","20' × 16'","img/sl75.png"],["Stageline SL100","$115,000","24' × 20'","img/sl100.jpg"],["Stageline SL260","$160,000","32' × 24'","img/sl260.png"],["Stageline SL320","$290,000","40' × 40'","img/sl320.png"]];
+ const stageCards=(filter==="All"||filter==="Mobile Stages")?stages.map(x=>`<article class="slot" style="border-style:solid"><div class="ph"><img src="${x[3]}" alt="${x[0]} mobile stage" style="height:208px"></div><div class="bd"><div class="cat">${x[0]}</div><div class="price">${x[1]}</div><p>${x[2]} mobile stage</p><div class="free">🚚 Free delivery within 500 miles</div><p><a href="payment.html" style="color:var(--accent2);font-weight:700">Payment options →</a></p></div></article>`).join(''):'';
+ document.getElementById('lotCount').textContent=(filter==="Classic Cars"||filter==="RVs")?"0 listings":"4 listings";
+ grid.innerHTML=stageCards+cats.filter(c=>(filter==="All"||c[0]===filter)&&c[0]!=="Mobile Stages").map(c=>`<article class="slot"><div class="ph"><img src="${c[1]}" alt=""><span class="badge">Open listing slot</span></div><div class="bd"><div class="cat">${c[0]}</div><p>${c[2]}</p><div class="free">🚚 Free delivery within 500 miles</div></div></article>`).join('');
 }
 render();
 document.querySelectorAll('[data-f]').forEach(a=>{if(a.tagName==='A')a.addEventListener('click',()=>{filter=a.dataset.f;render()})});
