@@ -89,7 +89,7 @@ footer .logo{font-size:18px}
 <p class="sub">Classic cars, used RVs, and used mobile stages — Tape Bridge Classics inventory, listed with its real location and real price.</p>
 <div class="delivery"><div style="font-size:32px">🚚</div><div><div class="t">Free delivery within 500 miles</div><div class="s">On every classic car, RV, and mobile stage.</div></div></div>
 <form class="search" id="searchForm"><span style="margin-left:8px;color:var(--dim)">⌕</span><input id="q" placeholder="Search make, model, city, seller…"><button type="submit">Search</button></form>
-<div class="chips"><span class="chip">Classic Cars · 0 listed</span><span class="chip">RVs · 0 listed</span><span class="chip">Mobile Stages · 4 listed</span></div>
+<div class="chips"><span class="chip">Classic Cars · 1 listed</span><span class="chip">RVs · 0 listed</span><span class="chip">Mobile Stages · 4 listed</span></div>
 </div></section>
 
 <div class="wrap"><section class="portals">
@@ -126,8 +126,9 @@ function render(){
  document.getElementById('lotTitle').textContent=filter==="All"?"On the lot":filter;
  const stages=[["Stageline SL75","$65,000","20' × 16'","img/sl75.jpg"],["Stageline SL100","$115,000","24' × 20'","img/sl100.jpg"],["Stageline SL260","$160,000","32' × 24'","img/sl260.webp"],["Stageline SL320","$290,000","40' × 40'","img/sl320.jpg"]];
  const stageCards=(filter==="All"||filter==="Mobile Stages")?stages.map(x=>`<article class="slot" style="border-style:solid"><div class="ph"><img src="${x[3]}" alt="${x[0]} mobile stage" style="height:208px"></div><div class="bd"><div class="cat">${x[0]}</div><div class="price">${x[1]}</div><p>${x[2]} mobile stage</p><div class="free">🚚 Free delivery within 500 miles</div><p><a href="payment.html" style="color:var(--accent2);font-weight:700">Payment options →</a></p></div></article>`).join(''):'';
- document.getElementById('lotCount').textContent=(filter==="Classic Cars"||filter==="RVs")?"0 listings":"4 listings";
- grid.innerHTML=stageCards+cats.filter(c=>(filter==="All"||c[0]===filter)&&c[0]!=="Mobile Stages").map(c=>`<article class="slot"><div class="ph"><img src="${c[1]}" alt=""><span class="badge">Open listing slot</span></div><div class="bd"><div class="cat">${c[0]}</div><p>${c[2]}</p><div class="free">🚚 Free delivery within 500 miles</div></div></article>`).join('');
+ document.getElementById('lotCount').textContent=filter==="Classic Cars"?"1 listing":filter==="RVs"?"0 listings":filter==="Mobile Stages"?"4 listings":"5 listings";
+ const carCard=(filter==="All"||filter==="Classic Cars")?`<article class="slot" style="border-style:solid"><div class="ph"><img src="img/chevelle-1.jpg" alt="1971 Chevrolet Chevelle SS" style="height:208px"></div><div class="bd"><div class="cat">1971 Chevrolet Chevelle SS</div><div class="price">$31,000</div><p>Dallas, Texas · VIN 136371R119576</p><p>LS-5 454/365hp · M-22 Rock Crusher 4-speed · Cranberry Red, black stripes · cowl induction</p><div class="free">🚚 Free delivery within 500 miles</div><p><a href="payment.html" style="color:var(--accent2);font-weight:700">Payment options →</a></p></div></article>`:'';
+ grid.innerHTML=carCard+stageCards+cats.filter(c=>(filter==="All"||c[0]===filter)&&c[0]!=="Mobile Stages"&&c[0]!=="Classic Cars").map(c=>`<article class="slot"><div class="ph"><img src="${c[1]}" alt=""><span class="badge">Open listing slot</span></div><div class="bd"><div class="cat">${c[0]}</div><p>${c[2]}</p><div class="free">🚚 Free delivery within 500 miles</div></div></article>`).join('');
 }
 render();
 document.querySelectorAll('[data-f]').forEach(a=>{if(a.tagName==='A')a.addEventListener('click',()=>{filter=a.dataset.f;render()})});
