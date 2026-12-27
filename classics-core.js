@@ -103,6 +103,7 @@
   // Payment options link. Gallery opens via data attributes (no inline
   // onclick with user text, so quotes/XSS cannot break out).
   var LISTING_DESCRIPTIONS = {
+    "1972 chevrolet nova — 6.0 ls / tremec 5-speed restomod": "Complete restoration with a five-year paint job in deep glossy black, cowl hood, and chrome multi-spoke wheels. 6.0L LS with Tremec 5-speed, black leather interior, digital dash. Mechanically operational and verified with no problems.",
     "197o chevelle": "1970 Chevrolet Chevelle (not an SS) in Denton, Texas, powered by a 402 cubic-inch big block with a TH400 automatic and 3.73 gears. A distinct feature: it has a 1966 Chevelle rear end. Mechanically operational and verified with no problems.",
     "1926 t bucket": "Open-wheel 1926 T Bucket hot rod in Alpine, Texas. Light, loud, and built for cruising — tap the photo for a closer look, then use Payment options to make it yours. Mechanically operational and verified with no problems.",
     "1976 chevrolet c10": "Restored in 2019, this 1976 Chevrolet C10 pickup in Sealy, Texas shows just 87,000 original miles. The square-body Chevy everybody wants, with four photos in the gallery showing the truck from every side. Mechanically operational and verified with no problems."
