@@ -86,8 +86,8 @@ section{scroll-margin-top:16px}
 <p class="note">This private link is only for you — don't share it. Anyone with the link could post to your site. If it ever leaks, it can be turned off and a new one issued.</p>
 </div>
 
-<script src="classics-config.js"></script>
-<script src="classics-core.js"></script>
+<script src="classics-config.js?v=20261226c"></script>
+<script src="classics-core.js?v=20261226c"></script>
 <script>
 (function () {
   "use strict";
@@ -110,7 +110,8 @@ section{scroll-margin-top:16px}
     var cm = document.cookie.match(/(?:^|; )classics_owner_token=([^;]+)/);
     return cm ? decodeURIComponent(cm[1]) : "";
   }
-  var token = core.extractOwnerToken(location.search) || core.extractOwnerToken(location.hash);
+  var extractToken = core.extractOwnerToken || function (text) { var mm = String(text || "").match(/[?#&]t=([A-Za-z0-9_-]{20,200})/); return mm ? mm[1] : ""; };
+  var token = extractToken(location.search) || extractToken(location.hash);
   if (token) {
     saveToken(token);
     history.replaceState(null, "", location.pathname);
@@ -323,7 +324,7 @@ section{scroll-margin-top:16px}
               .map(function (l) { return existingRow(l, [], true); }).join("") + "</div>";
         }).join("");
       $("useLink").onclick = function () {
-        var t = core.extractOwnerToken($("pasteLink").value);
+        var t = extractToken($("pasteLink").value);
         if (!t) { showMsg("That paste did not contain your private key. Paste the full private link.", true); return; }
         saveToken(t); showMsg("Private link accepted. Delete / Remove buttons are on.", false); loadMine();
       };
