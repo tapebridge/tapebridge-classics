@@ -23,15 +23,28 @@ h1 .red{color:var(--accent)}.sub{color:#e8e4da;font-size:18px;max-width:640px;li
 @media(max-width:760px){nav a{padding:6px 7px;font-size:12px}.logo{font-size:17px}h1{font-size:48px}}
 footer{border-top:1px solid var(--border);padding:24px 0 40px;color:var(--dim);font-size:14px;line-height:1.6}
 footer a{color:var(--accent2);font-weight:700}
+
+:focus-visible{outline:3px solid var(--accent2);outline-offset:3px;border-radius:6px}
+::selection{background:var(--accent);color:#fff}
+body{line-height:1.5;-webkit-font-smoothing:antialiased}
+nav a{transition:color .2s,background .2s}nav a:hover{color:#fff;background:rgba(255,255,255,.07)}
+.card,.contact{box-shadow:0 18px 45px rgba(0,0,0,.28)}
+.card{transition:transform .2s,border-color .2s}.card:hover{transform:translateY(-3px);border-color:#3d3d49}
+footer{padding-bottom:40px;line-height:1.65}
+.footgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px}
+.footgrid h3{font-family:"Barlow Condensed";font-size:19px;text-transform:uppercase;letter-spacing:.12em;color:var(--text);margin:0 0 10px}
+.footgrid p{margin:8px 0}.footgrid ul{list-style:none;margin:0;padding:0}.footgrid li{margin:6px 0}
+.footbase{border-top:1px solid var(--border);margin-top:28px;padding-top:16px;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
+@media(max-width:760px){.footgrid{grid-template-columns:1fr;gap:18px}}
 </style></head><body>
 <header><div class="head"><a class="logo" href="index.html">Tape Bridge <span>Classics</span></a>
-<nav><a href="index.html#lot">Classic Cars</a><a href="index.html#lot">RVs</a><a href="index.html#lot">Mobile Stages</a><a href="about.html">About</a><a href="buying.html">How Buying Works</a><a href="payment.html">Payment</a></nav></div></header>
+<nav aria-label="Primary"><a href="index.html#lot">Classic Cars</a><a href="index.html#lot">RVs</a><a href="index.html#lot">Mobile Stages</a><a href="about.html">About</a><a href="buying.html">How Buying Works</a><a href="payment.html">Payment</a></nav></div></header>
 <div class="banner">Delivery available — free within 50 miles</div>
 <div class="wrap">
 <section class="hero"><div class="eyebrow">How to pay</div>
 <h1>Payment <span class="red">Options</span></h1>
 <p class="sub">Found the classic car, RV, or mobile stage you want? Pay the way that works for you — by debit card, credit card, arrange an ACH or wire transfer with us, or pay cash in person upon approval.</p>
-<p class="sub"><b>🔒 All payments are secure.</b> Every payment method below is handled securely, with a receipt for your records.</p>
+<p class="sub"><b>Details confirmed in writing.</b> Price, deposit, payment method, and delivery plan are agreed before money moves, with a receipt for your records.</p>
 <p class="free">🚚 Delivery available — free within 50 miles</p></section>
 <section class="grid">
 <div class="card"><div class="ic">💳</div><h2>Debit Card</h2><p>Pay by debit card through our secure checkout. Deposits and balances accepted — we will send you your payment link once you pick your unit.</p></div>
@@ -41,7 +54,9 @@ footer a{color:var(--accent2);font-weight:700}
 <div class="card"><div class="ic">💵</div><h2>Cash in Person</h2><p>Prefer cash? Cash payment in person is available upon approval. Contact us first to get approved and set a time — do not travel with cash until your appointment is confirmed.</p></div>
 </section>
 <a class="mailbtn" href="mailto:contact@tapebridgeclassics.com?subject=Tape%20Bridge%20Classics%20payment">contact@tapebridgeclassics.com</a>
-<footer><div class="logo">Tape Bridge <span>Classics</span></div>
-<p>Classic cars · Used RVs · Used mobile stages. Tape Bridge Classics inventory only. Delivery available — free within 50 miles.<br>
-<a href="about.html">About</a> · <a href="buying.html">How Buying Works</a> · <a href="payment.html">Payment</a> · <a href="mailto:contact@tapebridgeclassics.com">contact@tapebridgeclassics.com</a></p></footer>
+<footer><div class="footgrid">
+<div><div class="logo">Tape Bridge <span>Classics</span></div><p>Classic cars, used RVs, and used mobile stages — our own inventory only, sold direct. Inspection welcome; title transfer and delivery details confirmed in writing before you buy.</p></div>
+<div><h3>Explore</h3><ul><li><a href="index.html#lot">Current inventory</a></li><li><a href="about.html">About us</a></li><li><a href="buying.html">How buying works</a></li><li><a href="payment.html">Payment options</a></li></ul></div>
+<div><h3>Contact</h3><p>Questions about a listing, inspection, title paperwork, or delivery?</p><p><a href="mailto:contact@tapebridgeclassics.com">contact@tapebridgeclassics.com</a></p><p>Delivery available — free within 50 miles; quoted beyond that.</p></div>
+</div><div class="footbase"><span>© 2026 Tape Bridge Classics</span><span>Real photos · Owner inventory only</span></div></footer>
 </div></body></html>

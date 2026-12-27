@@ -79,9 +79,35 @@ h2{font-family:"Barlow Condensed";font-size:36px;font-weight:700;text-transform:
 .mailbtn{display:inline-block;margin-top:20px;background:var(--accent);color:#fff;border-radius:999px;padding:10px 24px;font-weight:700}
 footer{margin-top:56px;border-top:1px solid var(--border);padding-top:24px;font-size:14px;color:var(--dim)}
 footer .logo{font-size:18px}
+
+:focus-visible{outline:3px solid var(--accent2);outline-offset:3px;border-radius:6px}
+::selection{background:var(--accent);color:#fff}
+body{line-height:1.5;-webkit-font-smoothing:antialiased}
+nav a{transition:color .2s,background .2s}nav a:hover{color:#fff;background:rgba(255,255,255,.07)}
+.card,.contact{box-shadow:0 18px 45px rgba(0,0,0,.28)}
+.card{transition:transform .2s,border-color .2s}.card:hover{transform:translateY(-3px);border-color:#3d3d49}
+footer{padding-bottom:40px;line-height:1.65}
+.footgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px}
+.footgrid h3{font-family:"Barlow Condensed";font-size:19px;text-transform:uppercase;letter-spacing:.12em;color:var(--text);margin:0 0 10px}
+.footgrid p{margin:8px 0}.footgrid ul{list-style:none;margin:0;padding:0}.footgrid li{margin:6px 0}
+.footbase{border-top:1px solid var(--border);margin-top:28px;padding-top:16px;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
+@media(max-width:760px){.footgrid{grid-template-columns:1fr;gap:18px}}
+
+.trustbar{margin-top:28px;display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--border);background:linear-gradient(180deg,#17171d,#111116);border-radius:18px;overflow:hidden;box-shadow:0 18px 45px rgba(0,0,0,.3)}
+.trustbar div{padding:20px;border-left:1px solid var(--border)}.trustbar div:first-child{border-left:0}
+.trustbar b{display:block;font-family:"Barlow Condensed";font-size:22px;text-transform:uppercase;letter-spacing:.04em}
+.trustbar span{display:block;margin-top:4px;color:var(--dim);font-size:14px;line-height:1.5}
+.slot{box-shadow:0 14px 35px rgba(0,0,0,.25);transition:transform .2s,border-color .2s,box-shadow .2s}
+.slot:hover{transform:translateY(-4px);border-color:#41414e;box-shadow:0 22px 50px rgba(0,0,0,.38)}
+.slot .ph img{transition:transform .35s}.slot:hover .ph img{transform:scale(1.025)}
+.slot .bd{padding:20px}.slot .cat{line-height:1.05}.price{line-height:1.05;margin:4px 0 8px}.slot p{margin:7px 0}
+.badge{backdrop-filter:blur(6px);border:1px solid rgba(245,166,35,.35)}
+.portal{box-shadow:0 16px 40px rgba(0,0,0,.3)}
+@media(max-width:900px){.trustbar{grid-template-columns:repeat(2,1fr)}.trustbar div:nth-child(3){border-left:0}.trustbar div{border-top:1px solid var(--border)}.trustbar div:nth-child(-n+2){border-top:0}}
+@media(max-width:640px){nav{display:flex;overflow-x:auto;max-width:58vw;scrollbar-width:none}nav::-webkit-scrollbar{display:none}nav a{white-space:nowrap;padding:6px 8px;font-size:12px}.head{gap:8px}.logo{font-size:15px;white-space:nowrap}.trustbar{grid-template-columns:1fr}.trustbar div{border-left:0;border-top:1px solid var(--border)}.trustbar div:first-child{border-top:0}}
 </style></head><body>
 <header><div class="head"><div class="logo">Tape Bridge <span>Classics</span></div>
-<nav><a href="about.html">About</a><a href="buying.html">How Buying Works</a><a href="payment.html">Payment</a><a href="#lot" data-f="Classic Cars">Classic Cars</a><a href="#lot" data-f="RVs">RVs</a><a href="#lot" data-f="Mobile Stages">Mobile Stages</a></nav></div></header>
+<nav aria-label="Primary"><a href="about.html">About</a><a href="buying.html">How Buying Works</a><a href="payment.html">Payment</a><a href="#lot" data-f="Classic Cars">Classic Cars</a><a href="#lot" data-f="RVs">RVs</a><a href="#lot" data-f="Mobile Stages">Mobile Stages</a></nav></div></header>
 <div class="banner"><b>Delivery available — free within 50 miles</b></div>
 
 <section class="hero"><div class="wrap">
@@ -89,7 +115,7 @@ footer .logo{font-size:18px}
 <h1>Classic Cars.<br>RVs. <span class="red">Mobile Stages.</span></h1>
 <p class="sub">Classic cars, used RVs, and used mobile stages — Tape Bridge Classics inventory, listed with its real location and real price.</p>
 <div class="delivery"><div style="font-size:32px">🚚</div><div><div class="t">Delivery available — free within 50 miles</div><div class="s">On every classic car, RV, and mobile stage.</div></div></div>
-<form class="search" id="searchForm"><span style="margin-left:8px;color:var(--dim)">⌕</span><input id="q" placeholder="Search make, model, city, seller…"><button type="submit">Search</button></form>
+<form class="search" id="searchForm"><span style="margin-left:8px;color:var(--dim)">⌕</span><input id="q" placeholder="Search make, model, or city…" aria-label="Search inventory"><button type="submit">Search</button></form>
 <div class="chips"><span class="chip" data-count-chip="Classic Cars">Classic Cars · 8 listed</span><span class="chip" data-count-chip="RVs">RVs · 1 listed</span><span class="chip" data-count-chip="Mobile Stages">Mobile Stages · 4 listed</span></div>
 </div></section>
 
@@ -99,6 +125,12 @@ footer .logo{font-size:18px}
 <a class="portal" href="#lot" data-f="Mobile Stages"><img src="img/stages-real.jpg" alt="Deployed mobile stage trailer in a parking lot"><div class="ov"></div><div class="pc"><div class="row"><span class="lab">Mobile Stages</span><span class="cnt" data-count-portal="Mobile Stages">4 listed</span></div><div class="tag">Used mobile stage trailers for sale</div></div></a>
 </section>
 
+<section class="trustbar" aria-label="Why buy from Tape Bridge Classics">
+<div><b>Owner inventory only</b><span>Nobody else lists or sells on this site.</span></div>
+<div><b>Inspection welcome</b><span>Ask for more detail or arrange an inspection before you buy.</span></div>
+<div><b>Title transfer</b><span>Paperwork and sale details confirmed in writing.</span></div>
+<div><b>Delivery available</b><span>Free within 50 miles; quoted beyond that.</span></div>
+</section>
 <main class="lot" id="lot">
 <div class="lothead"><h2 id="lotTitle">On the lot</h2><span class="count" id="lotCount">13 listings</span></div>
 <div class="filters" id="filters"></div>
@@ -112,8 +144,11 @@ footer .logo{font-size:18px}
 <a class="mailbtn" href="mailto:contact@tapebridgeclassics.com">contact@tapebridgeclassics.com</a>
 </div></section>
 
-<footer><div class="logo">Tape Bridge <span>Classics</span></div>
-<p>Classic cars · Used RVs · Used mobile stages. Tape Bridge Classics inventory only. Delivery available — free within 50 miles. All payments are secure. All vehicles are mechanically operational and verified with no problems. <a href="about.html" style="color:var(--accent2);font-weight:700">About</a> · <a href="buying.html" style="color:var(--accent2);font-weight:700">How Buying Works</a> · <a href="payment.html" style="color:var(--accent2);font-weight:700">Payment</a> · <a href="mailto:contact@tapebridgeclassics.com" style="color:var(--accent2);font-weight:700">contact@tapebridgeclassics.com</a></p></footer>
+<footer><div class="footgrid">
+<div><div class="logo">Tape Bridge <span>Classics</span></div><p>Classic cars, used RVs, and used mobile stages — our own inventory only, sold direct. Inspection welcome; title transfer and delivery details confirmed in writing before you buy.</p></div>
+<div><h3>Explore</h3><ul><li><a href="index.html#lot">Current inventory</a></li><li><a href="about.html">About us</a></li><li><a href="buying.html">How buying works</a></li><li><a href="payment.html">Payment options</a></li></ul></div>
+<div><h3>Contact</h3><p>Questions about a listing, inspection, title paperwork, or delivery?</p><p><a href="mailto:contact@tapebridgeclassics.com">contact@tapebridgeclassics.com</a></p><p>Delivery available — free within 50 miles; quoted beyond that.</p></div>
+</div><div class="footbase"><span>© 2026 Tape Bridge Classics</span><span>Real photos · Owner inventory only</span></div></footer>
 </main></div>
 <script>
 const cats=[["Classic Cars","img/classics-real.jpg","No classic cars listed yet. New Tape Bridge Classics inventory lands here as it comes in."],
