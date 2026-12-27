@@ -30,7 +30,7 @@
     { id: "existing-1974-pontiac-lemans-gt", title: "1974 Pontiac LeMans GT", price: 9300, category: "Classic Cars", image: "img/lemans74-2.jpg" },
     { id: "existing-1992-ford-mustang-gt", title: "1992 Ford Mustang GT", price: 8700, category: "Classic Cars", image: "img/mustang92-1.jpg" },
     { id: "existing-1971-oldsmobile-442", title: "1971 Oldsmobile 442", price: 21800, category: "Classic Cars", image: "img/olds442-1.jpg" },
-    { id: "existing-1971-chevrolet-chevelle-ss", title: "1971 Chevrolet Chevelle SS", price: 31000, category: "Classic Cars", image: "img/chevelle-1.jpg" },
+    { id: "existing-1971-chevrolet-chevelle-ss", title: "1970 Chevrolet Chevelle SS", price: 31000, category: "Classic Cars", image: "img/chevelle-1.jpg" },
     { id: "existing-1931-ford-model-a-pickup", title: "1931 Ford Model A Pickup", price: 7500, category: "Classic Cars", image: "img/modela-8.jpg" },
     { id: "existing-1947-willys-cj-2a", title: "1947 Willys CJ-2A", price: 9800, category: "Classic Cars", image: "img/willys-1.jpg" },
     { id: "existing-2019-forest-river-grey-wolf-limited", title: "2019 Forest River Grey Wolf Limited", price: 6500, category: "RVs", image: "img/greywolf-9.jpg" },
