@@ -7,6 +7,7 @@
   var core = window.ClassicsCore;
   window.__dynListings = [];
   window.__hiddenExistingIds = [];
+  window.__soldExistingIds = [];
 
   function isMock() {
     return /[?&]mock=1\b/.test(location.search) || localStorage.getItem("classics_mock") === "1";
@@ -28,7 +29,7 @@
   // Called from index.html render().
   window.__dynCards = function (filter) {
     return window.__dynListings
-      .filter(function (l) { return (!l.status || l.status === "live") && (filter === "All" || l.category === filter); })
+      .filter(function (l) { return (filter === "All" || l.category === filter); })
       .map(core.cardHtml).join("");
   };
   window.__dynLotCount = function (filter) {
@@ -52,7 +53,8 @@
     try { window.__dynListings = JSON.parse(localStorage.getItem("classics_mock_listings") || "[]"); }
     catch (e) { window.__dynListings = []; }
     try { window.__hiddenExistingIds = JSON.parse(localStorage.getItem("classics_mock_hidden") || "[]"); }
-    catch (e) { window.__hiddenExistingIds = []; }
+    catch (e) { window.__hiddenExistingIds = [];
+  window.__soldExistingIds = []; }
     refresh();
   }
 
@@ -70,16 +72,21 @@
     // Fail-open per source: if either read fails (e.g. hidden table not
     // migrated yet), the other still applies and existing cards render.
     Promise.allSettled([
-      getJson("/rest/v1/classics_listings?select=id,category,title,price,location,detail,photos,status,created_at&status=eq.live&order=created_at.desc"),
-      getJson("/rest/v1/classics_hidden_listings?select=listing_id")
+      getJson("/rest/v1/classics_listings?select=id,category,title,price,location,detail,photos,status,created_at&order=created_at.desc"),
+      getJson("/rest/v1/classics_hidden_listings?select=listing_id"),
+      getJson("/rest/v1/classics_sold_listings?select=listing_id")
     ]).then(function (results) {
-      var listings = results[0], hidden = results[1];
+      var listings = results[0], hidden = results[1], sold = results[2];
       window.__dynListings = listings.status === "fulfilled" && Array.isArray(listings.value) ? listings.value : [];
       window.__hiddenExistingIds = hidden.status === "fulfilled" && Array.isArray(hidden.value)
         ? hidden.value.map(function (r) { return r.listing_id; }).filter(function (id) { return core.isExistingListingId(id); })
         : [];
+      window.__soldExistingIds = sold && sold.status === "fulfilled" && Array.isArray(sold.value)
+        ? sold.value.map(function (r) { return r.listing_id; }).filter(function (id) { return core.isExistingListingId(id); })
+        : [];
       refresh();
-    }).catch(function () { window.__dynListings = []; window.__hiddenExistingIds = []; applyCounts(); });
+    }).catch(function () { window.__dynListings = []; window.__hiddenExistingIds = [];
+  window.__soldExistingIds = []; applyCounts(); });
   }
 
   if (isMock()) loadMock(); else loadRemote();

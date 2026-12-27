@@ -87,8 +87,8 @@ section{scroll-margin-top:16px}
 <p class="note">This private link is only for you — don't share it. Anyone with the link could post to your site. If it ever leaks, it can be turned off and a new one issued.</p>
 </div>
 
-<script src="classics-config.js?v=20261227h"></script>
-<script src="classics-core.js?v=20261227h"></script>
+<script src="classics-config.js?v=20261227i"></script>
+<script src="classics-core.js?v=20261227i"></script>
 <script>
 (function () {
   "use strict";
@@ -218,18 +218,26 @@ section{scroll-margin-top:16px}
     return new Promise(function (resolve, reject) {
       setTimeout(function () {
         if (token !== "mock-owner-token") return reject(new Error("Unauthorized"));
-        var rows = [], hidden = [];
+        var rows = [], hidden = [], sold = [];
         try { rows = JSON.parse(localStorage.getItem("classics_mock_listings") || "[]"); } catch (e) {}
         try { hidden = JSON.parse(localStorage.getItem("classics_mock_hidden") || "[]"); } catch (e) {}
+        try { sold = JSON.parse(localStorage.getItem("classics_mock_sold") || "[]"); } catch (e) {}
         function save() { localStorage.setItem("classics_mock_listings", JSON.stringify(rows)); }
         function saveHidden() { localStorage.setItem("classics_mock_hidden", JSON.stringify(hidden)); }
+        function saveSold() { localStorage.setItem("classics_mock_sold", JSON.stringify(sold)); }
         if (action === "create") {
           var v = core.validateListing(payload);
           if (!v.ok) return reject(new Error(v.errors.join("\n")));
           var row = Object.assign({ id: "mock-" + Date.now(), status: "live", created_at: new Date().toISOString() }, v.value);
           rows.unshift(row); save(); return resolve({ listing: row });
         }
-        if (action === "list") return resolve({ listings: rows, hidden: hidden });
+        if (action === "list") return resolve({ listings: rows, hidden: hidden, sold: sold });
+        if (action === "mark_sold_existing" || action === "unmark_sold_existing") {
+          if (!core.isExistingListingId(payload.listing_id || payload.id)) return reject(new Error("Unknown existing listing"));
+          if (action === "mark_sold_existing" && sold.indexOf(payload.listing_id || payload.id) === -1) sold.push(payload.listing_id || payload.id);
+          if (action === "unmark_sold_existing") sold = sold.filter(function (id) { return id !== (payload.listing_id || payload.id); });
+          saveSold(); return resolve({ ok: true, sold: sold });
+        }
         if (action === "hide_existing" || action === "restore_existing") {
           if (!core.isExistingListingId(payload.listing_id || payload.id)) return reject(new Error("Unknown existing listing"));
           if (action === "hide_existing" && hidden.indexOf(payload.listing_id || payload.id) === -1) hidden.push(payload.listing_id || payload.id);
@@ -279,27 +287,31 @@ section{scroll-margin-top:16px}
       '<button class="danger" data-del="' + core.escapeHtml(r.id) + '" data-title="' + core.escapeHtml(r.title) + '">Delete</button></div></div>';
   }
 
-  function existingRow(l, hiddenIds, readOnly) {
+  function existingRow(l, hiddenIds, readOnly, soldIds) {
     var removed = hiddenIds.indexOf(l.id) !== -1;
+    var isSold = (soldIds || []).indexOf(l.id) !== -1;
     return '<div class="row' + (removed ? " removed" : "") + '">' +
       '<img src="' + core.escapeHtml(l.image) + '" alt="">' +
       '<div><div class="t">' + core.escapeHtml(l.title) + '</div>' +
       '<div class="p">' + core.formatPrice(l.price) + '</div>' +
-      '<div class="s">' + (removed ? "Removed from site" : "Live on site") + "</div></div>" +
+      '<div class="s">' + (removed ? "Removed from site" : isSold ? "Sold" : "Live on site") + "</div></div>" +
       (readOnly ? "" : '<div class="acts">' + (removed
         ? '<button class="restore" data-restore="' + core.escapeHtml(l.id) + '">Restore</button>'
-        : '<button class="danger" data-remove="' + core.escapeHtml(l.id) + '" data-title="' + core.escapeHtml(l.title) + '">Remove from site</button>') +
+        : (isSold
+          ? '<button class="restore" data-unsold-existing="' + core.escapeHtml(l.id) + '">Unmark sold</button>'
+          : '<button data-sold-existing="' + core.escapeHtml(l.id) + '">Mark sold</button>') +
+          '<button class="danger" data-remove="' + core.escapeHtml(l.id) + '" data-title="' + core.escapeHtml(l.title) + '">Remove from site</button>') +
       "</div>") + "</div>";
   }
 
-  function renderManage(rows, hiddenIds) {
+  function renderManage(rows, hiddenIds, soldIds) {
     var html = ["Vehicles", "RVs", "Stages"].map(function (tabName) {
       var category = core.TAB_TO_CATEGORY[tabName];
       var dyn = rows.filter(function (r) { return r.category === category; });
       var existing = core.EXISTING_LISTINGS.filter(function (l) { return l.category === category; });
       return '<div class="group"><h3>' + tabName + "</h3>" +
         dyn.map(dynamicRow).join("") +
-        existing.map(function (l) { return existingRow(l, hiddenIds); }).join("") +
+        existing.map(function (l) { return existingRow(l, hiddenIds, false, soldIds || []); }).join("") +
         "</div>";
     }).join("");
     $("mineList").innerHTML = html;
@@ -309,6 +321,20 @@ section{scroll-margin-top:16px}
         b.disabled = true; manageMsg("Marking sold…", false);
         api("mark_sold", { id: b.dataset.sold }).then(function () { manageMsg("Marked sold.", false); loadMine(); })
           .catch(function (e) { b.disabled = false; manageMsg(e.message || "Could not mark sold.", true); });
+      };
+    });
+    $("mineList").querySelectorAll("[data-sold-existing]").forEach(function (b) {
+      b.onclick = function () {
+        b.disabled = true; manageMsg("Marking sold…", false);
+        api("mark_sold_existing", { id: b.dataset.soldExisting, listing_id: b.dataset.soldExisting }).then(function () { manageMsg("Marked sold.", false); loadMine(); })
+          .catch(function (e) { b.disabled = false; manageMsg(e.message || "Could not mark sold.", true); });
+      };
+    });
+    $("mineList").querySelectorAll("[data-unsold-existing]").forEach(function (b) {
+      b.onclick = function () {
+        b.disabled = true; manageMsg("Unmarking sold…", false);
+        api("unmark_sold_existing", { id: b.dataset.unsoldExisting, listing_id: b.dataset.unsoldExisting }).then(function () { manageMsg("Back to live.", false); loadMine(); })
+          .catch(function (e) { b.disabled = false; manageMsg(e.message || "Could not unmark sold.", true); });
       };
     });
     $("mineList").querySelectorAll("[data-del]").forEach(function (b) {
@@ -358,12 +384,13 @@ section{scroll-margin-top:16px}
     }
     api("list").then(function (j) {
       var hiddenIds = (j.hidden || []).map(function (h) { return typeof h === "string" ? h : (h && h.listing_id) || ""; }).filter(Boolean);
-      try { localStorage.setItem("classics_manage_cache", JSON.stringify({ listings: j.listings || [], hidden: hiddenIds })); } catch (err) {}
-      renderManage(j.listings || [], hiddenIds);
+      var soldIds = (j.sold || []).map(function (h) { return typeof h === "string" ? h : (h && h.listing_id) || ""; }).filter(Boolean);
+      try { localStorage.setItem("classics_manage_cache", JSON.stringify({ listings: j.listings || [], hidden: hiddenIds, sold: soldIds })); } catch (err) {}
+      renderManage(j.listings || [], hiddenIds, soldIds);
     }).catch(function (e) {
       var cache = null;
       try { cache = JSON.parse(localStorage.getItem("classics_manage_cache") || "null"); } catch (err) {}
-      renderManage(cache && cache.listings ? cache.listings : [], cache && cache.hidden ? cache.hidden : []);
+      renderManage(cache && cache.listings ? cache.listings : [], cache && cache.hidden ? cache.hidden : [], cache && cache.sold ? cache.sold : []);
       manageMsg((e.message || "Could not load listings.") + " Showing your listings below — tap Manage listings again in a bit to refresh.", true);
     });
   }

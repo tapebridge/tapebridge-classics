@@ -7,7 +7,7 @@
 // can be revoked/rotated by updating that table.
 //
 // Actions (POST JSON, header X-Owner-Token):
-//   create | list | mark_sold | delete | hide_existing | restore_existing
+//   create | list | mark_sold | delete | hide_existing | restore_existing | mark_sold_existing | unmark_sold_existing
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -206,16 +206,21 @@ Deno.serve(async (req: Request) => {
   const action = String(body.action ?? "");
 
   if (action === "list") {
-    const [r, h] = await Promise.all([
+    const [r, h, so] = await Promise.all([
       rest("classics_listings?select=id,category,title,price,location,detail,photos,status,created_at&order=created_at.desc&limit=200"),
       rest("classics_hidden_listings?select=listing_id&order=hidden_at.desc"),
+      rest("classics_sold_listings?select=listing_id&order=sold_at.desc"),
     ]);
     if (!r.ok || !h.ok) return json(req, 502, { error: "Could not load listings" });
     const hiddenRows = await h.json();
     const hidden = Array.isArray(hiddenRows)
       ? hiddenRows.map((x: { listing_id: string }) => x.listing_id).filter((id: string) => id in EXISTING_LISTINGS)
       : [];
-    return json(req, 200, { listings: await r.json(), hidden });
+    const soldRows = so.ok ? await so.json() : [];
+    const sold = Array.isArray(soldRows)
+      ? soldRows.map((x: { listing_id: string }) => x.listing_id).filter((id: string) => id in EXISTING_LISTINGS)
+      : [];
+    return json(req, 200, { listings: await r.json(), hidden, sold });
   }
 
   if (await rateLimited(`token:${tokenId}`)) {
@@ -276,6 +281,24 @@ Deno.serve(async (req: Request) => {
     if (Array.isArray(rows) && rows[0]?.photos) {
       for (const u of rows[0].photos) await deletePhotoByUrl(String(u));
     }
+    return json(req, 200, { ok: true });
+  }
+
+  if (action === "mark_sold_existing" || action === "unmark_sold_existing") {
+    const listingId = String(body.listing_id ?? body.id ?? "");
+    const category = EXISTING_LISTINGS[listingId];
+    if (!category) return json(req, 400, { error: "Unknown existing listing" });
+    if (action === "mark_sold_existing") {
+      const r = await rest("classics_sold_listings", {
+        method: "POST",
+        headers: { Prefer: "resolution=merge-duplicates" },
+        body: JSON.stringify({ listing_id: listingId, category, sold_at: new Date().toISOString() }),
+      });
+      if (!r.ok) return json(req, 502, { error: "Could not mark sold" });
+      return json(req, 200, { ok: true });
+    }
+    const r = await rest(`classics_sold_listings?listing_id=eq.${encodeURIComponent(listingId)}`, { method: "DELETE" });
+    if (!r.ok) return json(req, 502, { error: "Could not unmark sold" });
     return json(req, 200, { ok: true });
   }
 
