@@ -94,17 +94,28 @@ section{scroll-margin-top:16px}
   var core = window.ClassicsCore;
   var MOCK = /[?&]mock=1\b/.test(location.search) || localStorage.getItem("classics_mock") === "1";
 
-  // Token arrives in the URL fragment (#t=...) so it is never sent to a
-  // server in a request line or logged; we stash it on this device and
-  // strip it from the address bar. No username/password typing, ever.
-  var token = "";
-  var m = location.hash.match(/[#&]t=([^&]+)/);
-  if (m) {
-    token = decodeURIComponent(m[1]);
-    try { localStorage.setItem("classics_owner_token", token); } catch (e) {}
-    history.replaceState(null, "", location.pathname + location.search);
+  // Token arrives in the private link (?t=... or #t=...; some in-app
+  // browsers strip fragments from tapped chat links, so both are accepted).
+  // Stash it on this device (localStorage + cookie) and strip it from the
+  // address bar. No username/password typing, ever.
+  function saveToken(t) {
+    token = t;
+    try { localStorage.setItem("classics_owner_token", t); } catch (e) {}
+    try { sessionStorage.setItem("classics_owner_token", t); } catch (e) {}
+    try { document.cookie = "classics_owner_token=" + encodeURIComponent(t) + "; path=/; max-age=31536000; SameSite=Lax; Secure"; } catch (e) {}
+  }
+  function storedToken() {
+    try { var v = localStorage.getItem("classics_owner_token"); if (v) return v; } catch (e) {}
+    try { var v2 = sessionStorage.getItem("classics_owner_token"); if (v2) return v2; } catch (e) {}
+    var cm = document.cookie.match(/(?:^|; )classics_owner_token=([^;]+)/);
+    return cm ? decodeURIComponent(cm[1]) : "";
+  }
+  var token = core.extractOwnerToken(location.search) || core.extractOwnerToken(location.hash);
+  if (token) {
+    saveToken(token);
+    history.replaceState(null, "", location.pathname);
   } else {
-    try { token = localStorage.getItem("classics_owner_token") || ""; } catch (e) {}
+    token = storedToken();
   }
 
   var tab = "Vehicles";
@@ -302,13 +313,20 @@ section{scroll-margin-top:16px}
 
   function loadMine() {
     if (!token) {
-      $("mineList").innerHTML = '<p class="sub">Open your private link to manage listings.</p>' +
+      $("mineList").innerHTML = '<p class="sub"><b>Your private key did not come through that tap.</b> Paste your full private link here once and the Delete / Remove buttons will appear — no password typing.</p>' +
+        '<input id="pasteLink" placeholder="Paste your private owner link" autocomplete="off" style="margin-bottom:10px">' +
+        '<button type="button" class="save" id="useLink" style="margin-bottom:16px">Use my private link</button>' +
         ["Vehicles", "RVs", "Stages"].map(function (tabName) {
           var category = core.TAB_TO_CATEGORY[tabName];
           return '<div class="group"><h3>' + tabName + "</h3>" +
             core.EXISTING_LISTINGS.filter(function (l) { return l.category === category; })
               .map(function (l) { return existingRow(l, [], true); }).join("") + "</div>";
         }).join("");
+      $("useLink").onclick = function () {
+        var t = core.extractOwnerToken($("pasteLink").value);
+        if (!t) { showMsg("That paste did not contain your private key. Paste the full private link.", true); return; }
+        saveToken(t); showMsg("Private link accepted. Delete / Remove buttons are on.", false); loadMine();
+      };
       return;
     }
     api("list").then(function (j) {

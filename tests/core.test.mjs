@@ -125,4 +125,13 @@ check("countsWith subtracts hidden existing listings per category", () => {
     { "Classic Cars": 0, "RVs": 0, "Mobile Stages": 0, All: 0 });
 });
 
+
+check("extractOwnerToken accepts query, fragment, and pasted full link", () => {
+  const t = "fake-token_1234567890-abcdefghijklmnopqrstuv";
+  assert.equal(core.extractOwnerToken("?t=" + t), t);
+  assert.equal(core.extractOwnerToken("#t=" + t), t);
+  assert.equal(core.extractOwnerToken("https://tapebridgeclassics.com/owner.html?t=" + t), t);
+  assert.equal(core.extractOwnerToken("https://tapebridgeclassics.com/owner.html"), "");
+});
+
 console.log(`\n${passed} tests passed`);

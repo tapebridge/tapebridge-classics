@@ -132,6 +132,13 @@
 
   // Counts = existing hardcoded listings, minus any the owner removed
   // (hiddenIds), plus live owner-posted dynamic listings.
+  // Owner token may arrive as ?t= or #t= (some in-app browsers strip the
+  // fragment when a chat link is tapped), or pasted as a full private link.
+  function extractOwnerToken(text) {
+    var m = String(text || "").match(/[?#&]t=([A-Za-z0-9_-]{20,200})/);
+    return m ? m[1] : "";
+  }
+
   function countsWith(dynamicListings, hiddenIds) {
     var counts = { "Classic Cars": BASE_COUNTS["Classic Cars"], "RVs": BASE_COUNTS["RVs"], "Mobile Stages": BASE_COUNTS["Mobile Stages"] };
     var seen = {};
@@ -156,7 +163,7 @@
     isExistingListingId: isExistingListingId,
     MAX_PHOTOS: MAX_PHOTOS, MAX_PHOTO_BYTES: MAX_PHOTO_BYTES, ALLOWED_PHOTO_TYPES: ALLOWED_PHOTO_TYPES,
     escapeHtml: escapeHtml, formatPrice: formatPrice, safePhotoUrl: safePhotoUrl,
-    validateListing: validateListing, cardHtml: cardHtml, countsWith: countsWith
+    validateListing: validateListing, cardHtml: cardHtml, countsWith: countsWith, extractOwnerToken: extractOwnerToken
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.ClassicsCore = api;

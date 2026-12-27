@@ -14,7 +14,7 @@ const token = randomBytes(32).toString("base64url");
 const hash = createHash("sha256").update(token).digest("hex");
 
 console.log("Private owner link (send to DW only, do not commit):");
-console.log(`https://tapebridgeclassics.com/owner.html#t=${token}`);
+console.log(`https://tapebridgeclassics.com/owner.html?t=${token}`);
 console.log("\nRun this in the Supabase SQL editor:");
 console.log(
   `insert into public.classics_owner_tokens (label, token_hash) values ('${label.replace(/'/g, "''")}', '${hash}');`,
