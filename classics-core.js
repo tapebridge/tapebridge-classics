@@ -20,11 +20,12 @@
     "Stages": { label: "Stage", title: "Example: Stageline SL100", price: "Example: $115,000" }
   };
 
-  // The 14 hardcoded listings already on the public site (Dec 26, 2026).
+  // The 15 hardcoded listings already on the public site (Dec 26, 2026).
   // Single source of truth for owner-page management, hide/restore
   // allowlisting, and public counts. IDs are stable — never rename them,
   // or a removed listing could not be restored.
   var EXISTING_LISTINGS = [
+    { id: "existing-1972-dodge-charger", title: "1972 Dodge Charger", price: 15000, category: "Classic Cars", image: "img/charger72-1.jpg" },
     { id: "existing-1965-ford-mustang-convertible", title: "1965 Ford Mustang Convertible", price: 27000, category: "Classic Cars", image: "img/mustang65-1.jpg" },
     { id: "existing-1976-ford-f-100", title: "1976 Ford F-100", price: 8500, category: "Classic Cars", image: "img/fordf100-76.jpg" },
     { id: "existing-1979-chevrolet-camaro", title: "1979 Chevrolet Camaro", price: 13000, category: "Classic Cars", image: "img/camaro79-3.jpg" },
