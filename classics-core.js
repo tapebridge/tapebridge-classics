@@ -99,7 +99,7 @@
 
   // Card markup intentionally mirrors the existing hardcoded cards exactly:
   // same classes/inline styles, 208px main photo, badge, thumbnail strip
-  // (first 4 thumbs), title, red price, detail line, free-delivery line,
+  // (first 4 thumbs), title, red price, detail line, delivery line,
   // Payment options link. Gallery opens via data attributes (no inline
   // onclick with user text, so quotes/XSS cannot break out).
   var LISTING_DESCRIPTIONS = {
@@ -133,7 +133,7 @@
       '<div class="price">' + formatPrice(l.price) + "</div>" +
       (detailLine ? "<p>" + detailLine + "</p>" : "") +
       (LISTING_DESCRIPTIONS[String(l.title || "").trim().toLowerCase()] && !l.detail ? "<p>" + escapeHtml(LISTING_DESCRIPTIONS[String(l.title || "").trim().toLowerCase()]) + "</p>" : "") +
-      '<div class="free">🚚 Free delivery within 500 miles</div>' +
+      '<div class="free">🚚 Delivery available — free within 50 miles</div>' +
       '<p><a href="payment.html" style="color:var(--accent2);font-weight:700">Payment options →</a></p>' +
       "</div></article>";
   }

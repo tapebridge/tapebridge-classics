@@ -38,7 +38,7 @@ check("cardHtml matches existing card structure", () => {
   assert.ok(html.includes('<div class="cat">1992 Ford Mustang GT</div>'));
   assert.ok(html.includes('<div class="price">$8,700</div>'));
   assert.ok(html.includes("<p>VIN 1FACP42EXNF111559</p>"));
-  assert.ok(html.includes("🚚 Free delivery within 500 miles"));
+  assert.ok(html.includes("🚚 Delivery available — free within 50 miles"));
   assert.ok(html.includes('href="payment.html"'));
   assert.ok(html.includes("Payment options →"));
 });
