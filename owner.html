@@ -87,8 +87,8 @@ section{scroll-margin-top:16px}
 <p class="note">This private link is only for you — don't share it. Anyone with the link could post to your site. If it ever leaks, it can be turned off and a new one issued.</p>
 </div>
 
-<script src="classics-config.js?v=20261226f"></script>
-<script src="classics-core.js?v=20261226f"></script>
+<script src="classics-config.js?v=20261226g"></script>
+<script src="classics-core.js?v=20261226g"></script>
 <script>
 (function () {
   "use strict";
@@ -357,9 +357,14 @@ section{scroll-margin-top:16px}
       return;
     }
     api("list").then(function (j) {
-      renderManage(j.listings || [], (j.hidden || []).map(function (h) { return typeof h === "string" ? h : (h && h.listing_id) || ""; }).filter(Boolean));
+      var hiddenIds = (j.hidden || []).map(function (h) { return typeof h === "string" ? h : (h && h.listing_id) || ""; }).filter(Boolean);
+      try { localStorage.setItem("classics_manage_cache", JSON.stringify({ listings: j.listings || [], hidden: hiddenIds })); } catch (err) {}
+      renderManage(j.listings || [], hiddenIds);
     }).catch(function (e) {
-      $("mineList").innerHTML = '<p class="sub">' + core.escapeHtml(e.message || "Could not load listings.") + "</p>";
+      var cache = null;
+      try { cache = JSON.parse(localStorage.getItem("classics_manage_cache") || "null"); } catch (err) {}
+      renderManage(cache && cache.listings ? cache.listings : [], cache && cache.hidden ? cache.hidden : []);
+      manageMsg((e.message || "Could not load listings.") + " Showing your listings below — tap Manage listings again in a bit to refresh.", true);
     });
   }
 
