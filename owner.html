@@ -80,14 +80,15 @@ section{scroll-margin-top:16px}
 <section class="mine" id="manage">
 <h2>Manage listings — delete or remove</h2>
 <p class="sub">Every listing on the site is here, grouped by Vehicles, RVs, and Stages. <b>Delete</b> permanently deletes a listing you posted from this page. <b>Remove from site</b> takes an existing listing off the public site — you can <b>Restore</b> it here anytime.</p>
+<div class="msg" id="manageMsg" role="status"></div>
 <div id="mineList"><p class="sub">Loading…</p></div>
 </section>
 
 <p class="note">This private link is only for you — don't share it. Anyone with the link could post to your site. If it ever leaks, it can be turned off and a new one issued.</p>
 </div>
 
-<script src="classics-config.js?v=20261226c"></script>
-<script src="classics-core.js?v=20261226c"></script>
+<script src="classics-config.js?v=20261226d"></script>
+<script src="classics-core.js?v=20261226d"></script>
 <script>
 (function () {
   "use strict";
@@ -176,6 +177,22 @@ section{scroll-margin-top:16px}
   function showMsg(text, isErr) {
     $("msg").textContent = text;
     $("msg").className = "msg " + (isErr ? "err" : "ok");
+  }
+  function manageMsg(text, isErr) {
+    var el = $("manageMsg"); if (!el) return;
+    el.textContent = text;
+    el.className = "msg " + (isErr ? "err" : "ok");
+    el.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+  // Inline two-tap confirm: native confirm() dialogs are silently blocked
+  // in some in-app browsers, which made Remove look like it did nothing.
+  function armConfirm(btn, label, action) {
+    if (btn.dataset.armed === "1") { btn.disabled = true; btn.textContent = "Working…"; action(); return; }
+    document.querySelectorAll("[data-armed]").forEach(function (x) { x.dataset.armed = ""; x.textContent = x.dataset.label; });
+    btn.dataset.armed = "1"; btn.dataset.label = btn.textContent;
+    btn.textContent = label;
+    manageMsg("Tap the same button again to confirm, or tap a different listing to cancel.", false);
+    setTimeout(function () { if (btn.dataset.armed === "1") { btn.dataset.armed = ""; btn.textContent = btn.dataset.label; } }, 8000);
   }
 
   // ---- API (real Edge Function, or local mock with identical contract) ----
@@ -288,26 +305,35 @@ section{scroll-margin-top:16px}
     $("mineList").innerHTML = html;
 
     $("mineList").querySelectorAll("[data-sold]").forEach(function (b) {
-      b.onclick = function () { api("mark_sold", { id: b.dataset.sold }).then(loadMine).catch(function (e) { showMsg(e.message, true); }); };
+      b.onclick = function () {
+        b.disabled = true; manageMsg("Marking sold…", false);
+        api("mark_sold", { id: b.dataset.sold }).then(function () { manageMsg("Marked sold.", false); loadMine(); })
+          .catch(function (e) { b.disabled = false; manageMsg(e.message || "Could not mark sold.", true); });
+      };
     });
     $("mineList").querySelectorAll("[data-del]").forEach(function (b) {
       b.onclick = function () {
-        if (!confirm("Delete \"" + b.dataset.title + "\" permanently from the site?")) return;
-        api("delete", { id: b.dataset.del }).then(function () { showMsg("Deleted.", false); loadMine(); })
-          .catch(function (e) { showMsg(e.message, true); });
+        armConfirm(b, "Tap again to DELETE", function () {
+          manageMsg("Deleting…", false);
+          api("delete", { id: b.dataset.del }).then(function () { manageMsg("Deleted.", false); loadMine(); })
+            .catch(function (e) { manageMsg(e.message || "Could not delete.", true); loadMine(); });
+        });
       };
     });
     $("mineList").querySelectorAll("[data-remove]").forEach(function (b) {
       b.onclick = function () {
-        if (!confirm("Remove \"" + b.dataset.title + "\" from the public site? You can restore it here anytime.")) return;
-        api("hide_existing", { listing_id: b.dataset.remove }).then(function () { showMsg("Removed from site. Restore it here anytime.", false); loadMine(); })
-          .catch(function (e) { showMsg(e.message, true); });
+        armConfirm(b, "Tap again to REMOVE", function () {
+          manageMsg("Removing from site…", false);
+          api("hide_existing", { listing_id: b.dataset.remove }).then(function () { manageMsg("Removed from site. Restore it here anytime.", false); loadMine(); })
+            .catch(function (e) { manageMsg(e.message || "Could not remove it. Try again.", true); loadMine(); });
+        });
       };
     });
     $("mineList").querySelectorAll("[data-restore]").forEach(function (b) {
       b.onclick = function () {
-        api("restore_existing", { listing_id: b.dataset.restore }).then(function () { showMsg("Restored to the site.", false); loadMine(); })
-          .catch(function (e) { showMsg(e.message, true); });
+        b.disabled = true; manageMsg("Restoring…", false);
+        api("restore_existing", { listing_id: b.dataset.restore }).then(function () { manageMsg("Restored to the site.", false); loadMine(); })
+          .catch(function (e) { b.disabled = false; manageMsg(e.message || "Could not restore.", true); });
       };
     });
   }
