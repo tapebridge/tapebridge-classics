@@ -32,11 +32,26 @@ textarea{min-height:76px;resize:vertical}
 .row .acts{margin-left:auto;display:flex;flex-direction:column;gap:6px}
 .row button{border:1px solid var(--border);background:var(--surface2);color:var(--text);border-radius:8px;padding:7px 10px;font-family:Barlow;font-weight:700;cursor:pointer}
 .note{color:var(--dim);font-size:13px;line-height:1.5;margin-top:24px}
+.topnav{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0 4px}
+.topnav a{display:block;text-align:center;text-decoration:none;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:12px;padding:13px 6px;font-family:"Barlow Condensed";font-size:20px;font-weight:700;text-transform:uppercase}
+.topnav a.manage-link{background:var(--accent);border-color:var(--accent);color:#fff}
+section{scroll-margin-top:16px}
+.group h3{font-family:"Barlow Condensed";font-size:22px;text-transform:uppercase;margin:20px 0 10px;color:var(--accent2)}
+.row.removed{opacity:.62}
+.row button.danger{border-color:var(--accent);color:#ff7a90}
+.row button.restore{border-color:var(--accent2);color:var(--accent2)}
 </style></head><body>
 <div class="wrap">
 <div class="logo">Tape Bridge <span>Classics</span></div>
+<h1>Owner page</h1>
+<p class="sub">Post a new listing, or manage every listing already on the site — delete, remove, or restore.</p>
+<nav class="topnav" aria-label="Owner page sections">
+  <a href="#post">Post a listing</a>
+  <a class="manage-link" href="#manage">Manage listings</a>
+</nav>
+<section id="post">
 <h1>Post a listing</h1>
-<p class="sub">Pick where it goes, type the vehicle and price, add real photos, hit Save &amp; post. It shows on the site in that section, styled like every other listing.</p>
+<p class="sub">Pick where it goes, type the vehicle and price, add real photos, hit Save &amp; post. Grey text in the boxes is only an example — it is not a listing. Your listing shows on the site in that section, styled like every other listing.</p>
 
 <div class="tabs" id="tabs" role="tablist">
   <button type="button" class="tab on" data-tab="Vehicles">Vehicles</button>
@@ -45,11 +60,11 @@ textarea{min-height:76px;resize:vertical}
 </div>
 
 <label for="title" id="titleLabel">Vehicle</label>
-<input id="title" placeholder="1976 Ford F-100" autocomplete="off">
+<input id="title" placeholder="Example: 1976 Ford F-100" autocomplete="off">
 <label for="price">Price</label>
-<input id="price" placeholder="$8,500" inputmode="decimal" autocomplete="off">
+<input id="price" placeholder="Example: $8,500" inputmode="decimal" autocomplete="off">
 <label for="location">Location</label>
-<input id="location" placeholder="Houston, Texas" autocomplete="off">
+<input id="location" placeholder="Example: Houston, Texas" autocomplete="off">
 <label for="detail">Description / VIN (optional)</label>
 <textarea id="detail" placeholder="VIN, engine, condition — anything a buyer should know"></textarea>
 
@@ -60,9 +75,11 @@ textarea{min-height:76px;resize:vertical}
 
 <button type="button" class="save" id="save">Save &amp; post</button>
 <div class="msg" id="msg" role="status"></div>
+</section>
 
-<section class="mine">
-<h2>Your posted listings</h2>
+<section class="mine" id="manage">
+<h2>Manage listings — delete or remove</h2>
+<p class="sub">Every listing on the site is here, grouped by Vehicles, RVs, and Stages. <b>Delete</b> permanently deletes a listing you posted from this page. <b>Remove from site</b> takes an existing listing off the public site — you can <b>Restore</b> it here anytime.</p>
 <div id="mineList"><p class="sub">Loading…</p></div>
 </section>
 
@@ -98,8 +115,10 @@ textarea{min-height:76px;resize:vertical}
     b.onclick = function () {
       tab = b.dataset.tab;
       document.querySelectorAll(".tab").forEach(function (x) { x.classList.toggle("on", x === b); });
-      $("titleLabel").textContent = tab === "Vehicles" ? "Vehicle" : tab === "RVs" ? "RV" : "Stage";
-      $("title").placeholder = tab === "Vehicles" ? "1976 Ford F-100" : tab === "RVs" ? "2019 Forest River Grey Wolf" : "Stageline SL100";
+      var ph = core.TAB_PLACEHOLDERS[tab];
+      $("titleLabel").textContent = ph.label;
+      $("title").placeholder = ph.title;
+      $("price").placeholder = ph.price;
     };
   });
 
@@ -170,16 +189,24 @@ textarea{min-height:76px;resize:vertical}
     return new Promise(function (resolve, reject) {
       setTimeout(function () {
         if (token !== "mock-owner-token") return reject(new Error("Unauthorized"));
-        var rows = [];
+        var rows = [], hidden = [];
         try { rows = JSON.parse(localStorage.getItem("classics_mock_listings") || "[]"); } catch (e) {}
+        try { hidden = JSON.parse(localStorage.getItem("classics_mock_hidden") || "[]"); } catch (e) {}
         function save() { localStorage.setItem("classics_mock_listings", JSON.stringify(rows)); }
+        function saveHidden() { localStorage.setItem("classics_mock_hidden", JSON.stringify(hidden)); }
         if (action === "create") {
           var v = core.validateListing(payload);
           if (!v.ok) return reject(new Error(v.errors.join("\n")));
           var row = Object.assign({ id: "mock-" + Date.now(), status: "live", created_at: new Date().toISOString() }, v.value);
           rows.unshift(row); save(); return resolve({ listing: row });
         }
-        if (action === "list") return resolve({ listings: rows });
+        if (action === "list") return resolve({ listings: rows, hidden: hidden });
+        if (action === "hide_existing" || action === "restore_existing") {
+          if (!core.isExistingListingId(payload.listing_id)) return reject(new Error("Unknown existing listing"));
+          if (action === "hide_existing" && hidden.indexOf(payload.listing_id) === -1) hidden.push(payload.listing_id);
+          if (action === "restore_existing") hidden = hidden.filter(function (id) { return id !== payload.listing_id; });
+          saveHidden(); return resolve({ ok: true, hidden: hidden });
+        }
         if (action === "mark_sold" || action === "delete") {
           var i = rows.findIndex(function (r) { return r.id === payload.id; });
           if (i === -1) return reject(new Error("Listing not found"));
@@ -212,32 +239,82 @@ textarea{min-height:76px;resize:vertical}
     }).finally(function () { $("save").disabled = false; });
   };
 
+  function dynamicRow(r) {
+    var img = (r.photos || []).map(core.safePhotoUrl).filter(Boolean)[0] || "";
+    return '<div class="row">' + (img ? '<img src="' + core.escapeHtml(img) + '" alt="">' : "") +
+      '<div><div class="t">' + core.escapeHtml(r.title) + '</div>' +
+      '<div class="p">' + core.formatPrice(r.price) + '</div>' +
+      '<div class="s">Posted by you · ' + (r.status === "sold" ? "Sold" : "Live on site") + "</div></div>" +
+      '<div class="acts">' +
+      (r.status !== "sold" ? '<button data-sold="' + core.escapeHtml(r.id) + '">Mark sold</button>' : "") +
+      '<button class="danger" data-del="' + core.escapeHtml(r.id) + '" data-title="' + core.escapeHtml(r.title) + '">Delete</button></div></div>';
+  }
+
+  function existingRow(l, hiddenIds, readOnly) {
+    var removed = hiddenIds.indexOf(l.id) !== -1;
+    return '<div class="row' + (removed ? " removed" : "") + '">' +
+      '<img src="' + core.escapeHtml(l.image) + '" alt="">' +
+      '<div><div class="t">' + core.escapeHtml(l.title) + '</div>' +
+      '<div class="p">' + core.formatPrice(l.price) + '</div>' +
+      '<div class="s">' + (removed ? "Removed from site" : "Live on site") + "</div></div>" +
+      (readOnly ? "" : '<div class="acts">' + (removed
+        ? '<button class="restore" data-restore="' + core.escapeHtml(l.id) + '">Restore</button>'
+        : '<button class="danger" data-remove="' + core.escapeHtml(l.id) + '" data-title="' + core.escapeHtml(l.title) + '">Remove from site</button>') +
+      "</div>") + "</div>";
+  }
+
+  function renderManage(rows, hiddenIds) {
+    var html = ["Vehicles", "RVs", "Stages"].map(function (tabName) {
+      var category = core.TAB_TO_CATEGORY[tabName];
+      var dyn = rows.filter(function (r) { return r.category === category; });
+      var existing = core.EXISTING_LISTINGS.filter(function (l) { return l.category === category; });
+      return '<div class="group"><h3>' + tabName + "</h3>" +
+        dyn.map(dynamicRow).join("") +
+        existing.map(function (l) { return existingRow(l, hiddenIds); }).join("") +
+        "</div>";
+    }).join("");
+    $("mineList").innerHTML = html;
+
+    $("mineList").querySelectorAll("[data-sold]").forEach(function (b) {
+      b.onclick = function () { api("mark_sold", { id: b.dataset.sold }).then(loadMine).catch(function (e) { showMsg(e.message, true); }); };
+    });
+    $("mineList").querySelectorAll("[data-del]").forEach(function (b) {
+      b.onclick = function () {
+        if (!confirm("Delete \"" + b.dataset.title + "\" permanently from the site?")) return;
+        api("delete", { id: b.dataset.del }).then(function () { showMsg("Deleted.", false); loadMine(); })
+          .catch(function (e) { showMsg(e.message, true); });
+      };
+    });
+    $("mineList").querySelectorAll("[data-remove]").forEach(function (b) {
+      b.onclick = function () {
+        if (!confirm("Remove \"" + b.dataset.title + "\" from the public site? You can restore it here anytime.")) return;
+        api("hide_existing", { listing_id: b.dataset.remove }).then(function () { showMsg("Removed from site. Restore it here anytime.", false); loadMine(); })
+          .catch(function (e) { showMsg(e.message, true); });
+      };
+    });
+    $("mineList").querySelectorAll("[data-restore]").forEach(function (b) {
+      b.onclick = function () {
+        api("restore_existing", { listing_id: b.dataset.restore }).then(function () { showMsg("Restored to the site.", false); loadMine(); })
+          .catch(function (e) { showMsg(e.message, true); });
+      };
+    });
+  }
+
   function loadMine() {
-    if (!token) { $("mineList").innerHTML = '<p class="sub">Open your private link to see your listings.</p>'; return; }
+    if (!token) {
+      $("mineList").innerHTML = '<p class="sub">Open your private link to manage listings.</p>' +
+        ["Vehicles", "RVs", "Stages"].map(function (tabName) {
+          var category = core.TAB_TO_CATEGORY[tabName];
+          return '<div class="group"><h3>' + tabName + "</h3>" +
+            core.EXISTING_LISTINGS.filter(function (l) { return l.category === category; })
+              .map(function (l) { return existingRow(l, [], true); }).join("") + "</div>";
+        }).join("");
+      return;
+    }
     api("list").then(function (j) {
-      var rows = j.listings || [];
-      if (!rows.length) { $("mineList").innerHTML = '<p class="sub">Nothing posted from here yet.</p>'; return; }
-      $("mineList").innerHTML = rows.map(function (r) {
-        var img = (r.photos || []).map(core.safePhotoUrl).filter(Boolean)[0] || "";
-        return '<div class="row">' + (img ? '<img src="' + core.escapeHtml(img) + '" alt="">' : "") +
-          '<div><div class="t">' + core.escapeHtml(r.title) + '</div>' +
-          '<div class="p">' + core.formatPrice(r.price) + '</div>' +
-          '<div class="s">' + core.escapeHtml(r.category) + (r.status === "sold" ? " · Sold" : " · Live") + "</div></div>" +
-          '<div class="acts">' +
-          (r.status !== "sold" ? '<button data-sold="' + core.escapeHtml(r.id) + '">Mark sold</button>' : "") +
-          '<button data-del="' + core.escapeHtml(r.id) + '">Delete</button></div></div>';
-      }).join("");
-      $("mineList").querySelectorAll("[data-sold]").forEach(function (b) {
-        b.onclick = function () { api("mark_sold", { id: b.dataset.sold }).then(loadMine).catch(function (e) { showMsg(e.message, true); }); };
-      });
-      $("mineList").querySelectorAll("[data-del]").forEach(function (b) {
-        b.onclick = function () {
-          if (!confirm("Delete this listing from the site?")) return;
-          api("delete", { id: b.dataset.del }).then(loadMine).catch(function (e) { showMsg(e.message, true); });
-        };
-      });
+      renderManage(j.listings || [], j.hidden || []);
     }).catch(function (e) {
-      $("mineList").innerHTML = '<p class="sub">' + core.escapeHtml(e.message || "Could not load your listings.") + "</p>";
+      $("mineList").innerHTML = '<p class="sub">' + core.escapeHtml(e.message || "Could not load listings.") + "</p>";
     });
   }
 

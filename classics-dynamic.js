@@ -1,17 +1,19 @@
-// Loads owner-posted listings and merges them into the public page.
+// Loads owner-posted listings + removed-existing IDs and merges them
+// into the public page.
 // Fail-open: if the backend is not configured or unreachable, the existing
 // hardcoded listings render exactly as before.
 (function () {
   "use strict";
   var core = window.ClassicsCore;
   window.__dynListings = [];
+  window.__hiddenExistingIds = [];
 
   function isMock() {
     return /[?&]mock=1\b/.test(location.search) || localStorage.getItem("classics_mock") === "1";
   }
 
   function applyCounts() {
-    var counts = core.countsWith(window.__dynListings);
+    var counts = core.countsWith(window.__dynListings, window.__hiddenExistingIds);
     document.querySelectorAll("[data-count-chip]").forEach(function (el) {
       var c = el.getAttribute("data-count-chip");
       el.textContent = c + " · " + counts[c] + " listed";
@@ -49,19 +51,35 @@
   function loadMock() {
     try { window.__dynListings = JSON.parse(localStorage.getItem("classics_mock_listings") || "[]"); }
     catch (e) { window.__dynListings = []; }
+    try { window.__hiddenExistingIds = JSON.parse(localStorage.getItem("classics_mock_hidden") || "[]"); }
+    catch (e) { window.__hiddenExistingIds = []; }
     refresh();
   }
 
   function loadRemote() {
     var cfg = window.CLASSICS_CONFIG || {};
     if (!cfg.supabaseUrl || !cfg.supabaseAnonKey) { applyCounts(); return; }
-    var url = cfg.supabaseUrl.replace(/\/$/, "") +
-      "/rest/v1/classics_listings?select=id,category,title,price,location,detail,photos,status,created_at" +
-      "&status=eq.live&order=created_at.desc";
-    fetch(url, { headers: { apikey: cfg.supabaseAnonKey, Authorization: "Bearer " + cfg.supabaseAnonKey } })
-      .then(function (r) { if (!r.ok) throw new Error("listings " + r.status); return r.json(); })
-      .then(function (rows) { window.__dynListings = Array.isArray(rows) ? rows : []; refresh(); })
-      .catch(function () { window.__dynListings = []; applyCounts(); });
+    var base = cfg.supabaseUrl.replace(/\/$/, "");
+    var headers = { apikey: cfg.supabaseAnonKey, Authorization: "Bearer " + cfg.supabaseAnonKey };
+    function getJson(path) {
+      return fetch(base + path, { headers: headers }).then(function (r) {
+        if (!r.ok) throw new Error(path + " " + r.status);
+        return r.json();
+      });
+    }
+    // Fail-open per source: if either read fails (e.g. hidden table not
+    // migrated yet), the other still applies and existing cards render.
+    Promise.allSettled([
+      getJson("/rest/v1/classics_listings?select=id,category,title,price,location,detail,photos,status,created_at&status=eq.live&order=created_at.desc"),
+      getJson("/rest/v1/classics_hidden_listings?select=listing_id")
+    ]).then(function (results) {
+      var listings = results[0], hidden = results[1];
+      window.__dynListings = listings.status === "fulfilled" && Array.isArray(listings.value) ? listings.value : [];
+      window.__hiddenExistingIds = hidden.status === "fulfilled" && Array.isArray(hidden.value)
+        ? hidden.value.map(function (r) { return r.listing_id; }).filter(function (id) { return core.isExistingListingId(id); })
+        : [];
+      refresh();
+    }).catch(function () { window.__dynListings = []; window.__hiddenExistingIds = []; applyCounts(); });
   }
 
   if (isMock()) loadMock(); else loadRemote();

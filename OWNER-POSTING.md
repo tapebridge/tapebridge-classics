@@ -1,8 +1,10 @@
 # Tape Bridge Classics — private owner-link posting
 
-Status: **backend connected in separate Classics Supabase project;
-site deploy + owner token are the final go-live steps (DW approved
-Dec 26, 2026).**
+Status: **live since Dec 26, 2026** in the separate Classics Supabase
+project. Manage-all-listings update (example placeholders, top
+Post/Manage navigation, remove/restore existing listings) is on branch
+`owner-manage-delete` pending the hidden-listings migration + function
+redeploy below.
 
 ## What DW experiences
 
@@ -17,8 +19,14 @@ Dec 26, 2026).**
 4. Type vehicle + price (+ location, description/VIN), add real photos
    (preview shown), hit **Save & post**. The card appears on the public
    site styled exactly like the existing listings, with the same gallery.
-5. "Your posted listings" on the same page lets him **Mark sold** or
-   **Delete** anything he posted.
+5. Top of the page has **Post a listing** / **Manage listings** buttons.
+   Grey placeholder text is labelled "Example: …" so it cannot be read
+   as a listing under each tab.
+6. **Manage listings — delete or remove** lists every listing grouped
+   Vehicles / RVs / Stages: owner-posted listings get **Mark sold** /
+   **Delete** (confirm first); the 13 existing hardcoded listings get
+   **Remove from site** (confirm first) and, once removed, **Restore**.
+   Removal is reversible — nothing is hard-deleted.
 
 ## Architecture
 
@@ -34,6 +42,13 @@ accept uploads by itself, so writes go through a serverless backend:
   bucket, inserts the listing with the service-role key.
 - `classics_listings` table — RLS on; anon may SELECT live rows only;
   no public insert/update/delete policies or grants.
+- `classics_hidden_listings` table — IDs of existing hardcoded listings
+  the owner removed; RLS on, anon SELECT only, writes only via the
+  Edge Function after token + allowlist validation. Public page fetches
+  hidden IDs, excludes those cards, and subtracts them from all counts.
+  The 13 existing listings' IDs/titles/prices/categories live once in
+  `classics-core.js` (`EXISTING_LISTINGS`) and are mirrored as an
+  allowlist in the Edge Function.
 - `classics-dynamic.js` — public page fetches live owner-posted listings
   with the public anon key and merges them ahead of the 13 hardcoded
   listings; hero chips, portal counts, lot count, and filters all update
@@ -49,7 +64,21 @@ Backend choice: DW directed Classics be kept separate from TapeBridge
 The TapeBridge recruiting backend is untouched. Vercel connector is not connected and Cloudflare is not set up,
 so neither was used.
 
-## Go-live checklist (after DW approves the test)
+## Manage-update deploy checklist (branch `owner-manage-delete`)
+
+1. In the separate Classics project (`qbfdyctdysnuhmhkxopy`) SQL editor,
+   run `supabase/migrations/20261227000000_classics_hidden_listings.sql`
+   (exact raw file copy-all; save snippet Ctrl+S / confirm Saved;
+   verify first/middle/last before running).
+2. Redeploy `classics-owner` from the exact raw
+   `supabase/functions/classics-owner/index.ts`; Verify JWT OFF.
+3. Merge `owner-manage-delete` → `main`, push, wait for GitHub Pages.
+4. Verify: owner.html shows Post/Manage nav + grouped manage list;
+   public site still 13 listings (8/1/4), no dummy; backend listings
+   still 0; hidden read returns []; wrong token gets 401. Do not
+   remove/delete any real listing as a test.
+
+## Original go-live checklist (done Dec 26, 2026)
 
 1. Supabase dashboard → SQL editor: run
    `supabase/migrations/20261226000000_classics_owner_listings.sql`.
