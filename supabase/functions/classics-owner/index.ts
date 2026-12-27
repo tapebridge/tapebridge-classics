@@ -24,9 +24,10 @@ const TAB_TO_CATEGORY: Record<string, string> = {
   RVs: "RVs",
   Stages: "Mobile Stages",
 };
-// Allowlist of the 13 hardcoded listings the owner may remove/restore.
+// Allowlist of the 14 hardcoded listings the owner may remove/restore.
 // Must match EXISTING_LISTINGS in classics-core.js (IDs are stable).
 const EXISTING_LISTINGS: Record<string, string> = {
+  "existing-1965-ford-mustang-convertible": "Classic Cars",
   "existing-1976-ford-f-100": "Classic Cars",
   "existing-1979-chevrolet-camaro": "Classic Cars",
   "existing-1974-pontiac-lemans-gt": "Classic Cars",
@@ -43,7 +44,7 @@ const EXISTING_LISTINGS: Record<string, string> = {
 };
 const MAX_PHOTOS = 10;
 const MAX_PHOTO_BYTES = 6 * 1024 * 1024; // after client-side resize
-const RATE_LIMIT = 30; // writes per token per hour
+const RATE_LIMIT = 300; // writes per token per hour (list is exempt)
 const RATE_WINDOW_MS = 60 * 60 * 1000;
 
 function corsHeaders(req: Request): HeadersInit {
@@ -264,7 +265,7 @@ Deno.serve(async (req: Request) => {
   }
 
   if (action === "mark_sold" || action === "delete") {
-    const id = String(body.id ?? "");
+    const id = String(body.id ?? body.listing_id ?? "");
     if (!/^[0-9a-f-]{36}$/i.test(id)) return json(req, 400, { error: "Invalid listing id" });
     if (action === "mark_sold") {
       const r = await rest(`classics_listings?id=eq.${id}`, {

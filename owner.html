@@ -87,8 +87,8 @@ section{scroll-margin-top:16px}
 <p class="note">This private link is only for you — don't share it. Anyone with the link could post to your site. If it ever leaks, it can be turned off and a new one issued.</p>
 </div>
 
-<script src="classics-config.js?v=20261227k"></script>
-<script src="classics-core.js?v=20261227k"></script>
+<script src="classics-config.js?v=20261227m"></script>
+<script src="classics-core.js?v=20261227m"></script>
 <script>
 (function () {
   "use strict";
@@ -322,7 +322,7 @@ section{scroll-margin-top:16px}
     $("mineList").querySelectorAll("[data-sold]").forEach(function (b) {
       b.onclick = function () {
         b.disabled = true; manageMsg("Marking sold…", false);
-        api("mark_sold", { id: b.dataset.sold }).then(function () { manageMsg("Marked sold.", false); loadMine(); })
+        api("mark_sold", { id: b.dataset.sold, listing_id: b.dataset.sold }).then(function () { manageMsg("Marked sold.", false); loadMine(); })
           .catch(function (e) { b.disabled = false; manageMsg(e.message || "Could not mark sold.", true); });
       };
     });
@@ -344,7 +344,7 @@ section{scroll-margin-top:16px}
       b.onclick = function () {
         armConfirm(b, "Tap again to DELETE", function () {
           manageMsg("Deleting…", false);
-          api("delete", { id: b.dataset.del }).then(function () { manageMsg("Deleted.", false); loadMine(); })
+          api("delete", { id: b.dataset.del, listing_id: b.dataset.del }).then(function () { manageMsg("Deleted.", false); loadMine(); })
             .catch(function (e) { manageMsg(e.message || "Could not delete.", true); loadMine(); });
         });
       };
