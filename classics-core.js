@@ -20,11 +20,12 @@
     "Stages": { label: "Stage", title: "Example: Stageline SL100", price: "Example: $115,000" }
   };
 
-  // The 15 hardcoded listings already on the public site (Dec 26, 2026).
+  // The 16 hardcoded listings already on the public site (Dec 26, 2026).
   // Single source of truth for owner-page management, hide/restore
   // allowlisting, and public counts. IDs are stable — never rename them,
   // or a removed listing could not be restored.
   var EXISTING_LISTINGS = [
+    { id: "existing-1966-chevrolet-impala-sport-coupe", title: "1966 Chevrolet Impala Sport Coupe", price: 9500, category: "Classic Cars", image: "img/impala66-1.jpg" },
     { id: "existing-1972-dodge-charger", title: "1972 Dodge Charger", price: 15000, category: "Classic Cars", image: "img/charger72-1.jpg" },
     { id: "existing-1965-ford-mustang-convertible", title: "1965 Ford Mustang Convertible", price: 27000, category: "Classic Cars", image: "img/mustang65-1.jpg" },
     { id: "existing-1976-ford-f-100", title: "1976 Ford F-100", price: 8500, category: "Classic Cars", image: "img/fordf100-76.jpg" },
@@ -45,6 +46,7 @@
   EXISTING_LISTINGS.forEach(function (l) { BASE_COUNTS[l.category]++; });
 
   var DEPOSIT_LINKS = {
+    "existing-1966-chevrolet-impala-sport-coupe": { url: "https://buy.stripe.com/6oU6oJ6SG7pq0ii6153VC0m", amount: 500 },
     "existing-1972-dodge-charger": { url: "https://buy.stripe.com/14A9AV1ymfVW9SS7593VC02", amount: 500 },
     "existing-1965-ford-mustang-convertible": { url: "https://buy.stripe.com/3cI5kF2Cq4de0iiahl3VC04", amount: 500 },
     "existing-1976-ford-f-100": { url: "https://buy.stripe.com/cNiaEZ1ymfVW5CCblp3VC06", amount: 500 },
