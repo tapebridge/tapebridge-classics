@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Post a listing — Tape Bridge Classics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0a0c;--surface:#141418;--surface2:#1c1c22;--text:#f4f1ea;--dim:#9a9aa3;--border:#2a2a33;--accent:#e1062c;--accent2:#f5a623}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Barlow,system-ui,sans-serif}
+.wrap{max-width:640px;margin:auto;padding:20px 16px 64px}
+.logo{font-family:"Barlow Condensed";font-size:20px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.logo span{color:var(--accent)}
+h1{font-family:"Barlow Condensed";font-size:40px;font-weight:700;text-transform:uppercase;line-height:1;margin:18px 0 4px}
+.sub{color:var(--dim);margin:0 0 20px;line-height:1.5}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:20px}
+.tab{border:1px solid var(--border);background:var(--surface);color:var(--dim);border-radius:12px;padding:14px 6px;font-family:"Barlow Condensed";font-size:20px;font-weight:700;text-transform:uppercase;cursor:pointer}
+.tab.on{background:var(--accent);border-color:var(--accent);color:#fff}
+label{display:block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);margin:16px 0 6px}
+input,textarea{width:100%;padding:13px;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-family:Barlow;font-size:16px}
+textarea{min-height:76px;resize:vertical}
+.photos{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+.photos img{width:100%;height:72px;object-fit:cover;border-radius:10px;border:1px solid var(--border)}
+.addphotos{width:100%;padding:16px;border-radius:12px;border:1.5px dashed var(--border);background:var(--surface);color:var(--text);font-family:Barlow;font-size:16px;font-weight:700;cursor:pointer}
+.save{width:100%;margin-top:24px;padding:16px;border:0;border-radius:12px;background:var(--accent);color:#fff;font-family:"Barlow Condensed";font-size:24px;font-weight:700;text-transform:uppercase;cursor:pointer}
+.save:disabled{opacity:.55}
+.msg{margin-top:14px;line-height:1.5;white-space:pre-line}
+.msg.err{color:#ff7a90}.msg.ok{color:var(--accent2)}
+.mine{margin-top:40px;border-top:1px solid var(--border);padding-top:20px}
+.mine h2{font-family:"Barlow Condensed";font-size:28px;text-transform:uppercase;margin:0 0 12px}
+.row{display:flex;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:10px;margin-bottom:10px}
+.row img{width:72px;height:54px;object-fit:cover;border-radius:8px}
+.row .t{font-weight:700}.row .p{color:var(--accent);font-weight:700}.row .s{color:var(--dim);font-size:13px}
+.row .acts{margin-left:auto;display:flex;flex-direction:column;gap:6px}
+.row button{border:1px solid var(--border);background:var(--surface2);color:var(--text);border-radius:8px;padding:7px 10px;font-family:Barlow;font-weight:700;cursor:pointer}
+.note{color:var(--dim);font-size:13px;line-height:1.5;margin-top:24px}
+</style></head><body>
+<div class="wrap">
+<div class="logo">Tape Bridge <span>Classics</span></div>
+<h1>Post a listing</h1>
+<p class="sub">Pick where it goes, type the vehicle and price, add real photos, hit Save &amp; post. It shows on the site in that section, styled like every other listing.</p>
+
+<div class="tabs" id="tabs" role="tablist">
+  <button type="button" class="tab on" data-tab="Vehicles">Vehicles</button>
+  <button type="button" class="tab" data-tab="RVs">RVs</button>
+  <button type="button" class="tab" data-tab="Stages">Stages</button>
+</div>
+
+<label for="title" id="titleLabel">Vehicle</label>
+<input id="title" placeholder="1976 Ford F-100" autocomplete="off">
+<label for="price">Price</label>
+<input id="price" placeholder="$8,500" inputmode="decimal" autocomplete="off">
+<label for="location">Location</label>
+<input id="location" placeholder="Houston, Texas" autocomplete="off">
+<label for="detail">Description / VIN (optional)</label>
+<textarea id="detail" placeholder="VIN, engine, condition — anything a buyer should know"></textarea>
+
+<label>Photos (real photos only)</label>
+<button type="button" class="addphotos" id="addPhotos">Add photos</button>
+<input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp" multiple hidden>
+<div class="photos" id="previews"></div>
+
+<button type="button" class="save" id="save">Save &amp; post</button>
+<div class="msg" id="msg" role="status"></div>
+
+<section class="mine">
+<h2>Your posted listings</h2>
+<div id="mineList"><p class="sub">Loading…</p></div>
+</section>
+
+<p class="note">This private link is only for you — don't share it. Anyone with the link could post to your site. If it ever leaks, it can be turned off and a new one issued.</p>
+</div>
+
+<script src="classics-config.js"></script>
+<script src="classics-core.js"></script>
+<script>
+(function () {
+  "use strict";
+  var core = window.ClassicsCore;
+  var MOCK = /[?&]mock=1\b/.test(location.search) || localStorage.getItem("classics_mock") === "1";
+
+  // Token arrives in the URL fragment (#t=...) so it is never sent to a
+  // server in a request line or logged; we stash it on this device and
+  // strip it from the address bar. No username/password typing, ever.
+  var token = "";
+  var m = location.hash.match(/[#&]t=([^&]+)/);
+  if (m) {
+    token = decodeURIComponent(m[1]);
+    try { localStorage.setItem("classics_owner_token", token); } catch (e) {}
+    history.replaceState(null, "", location.pathname + location.search);
+  } else {
+    try { token = localStorage.getItem("classics_owner_token") || ""; } catch (e) {}
+  }
+
+  var tab = "Vehicles";
+  var photoFiles = []; // {name,type,dataUrl}
+  var $ = function (id) { return document.getElementById(id); };
+
+  document.querySelectorAll(".tab").forEach(function (b) {
+    b.onclick = function () {
+      tab = b.dataset.tab;
+      document.querySelectorAll(".tab").forEach(function (x) { x.classList.toggle("on", x === b); });
+      $("titleLabel").textContent = tab === "Vehicles" ? "Vehicle" : tab === "RVs" ? "RV" : "Stage";
+      $("title").placeholder = tab === "Vehicles" ? "1976 Ford F-100" : tab === "RVs" ? "2019 Forest River Grey Wolf" : "Stageline SL100";
+    };
+  });
+
+  $("addPhotos").onclick = function () { $("fileInput").click(); };
+  $("fileInput").onchange = function () {
+    var files = Array.from($("fileInput").files || []);
+    $("fileInput").value = "";
+    files.forEach(function (f) {
+      if (core.ALLOWED_PHOTO_TYPES.indexOf(f.type) === -1) return showMsg("Only JPG, PNG, or WebP photos.", true);
+      if (f.size > core.MAX_PHOTO_BYTES) return showMsg("A photo is too large (15 MB max each).", true);
+      if (photoFiles.length >= core.MAX_PHOTOS) return showMsg("Up to " + core.MAX_PHOTOS + " photos.", true);
+      resizePhoto(f).then(function (dataUrl) {
+        photoFiles.push({ name: f.name, type: "image/jpeg", dataUrl: dataUrl });
+        renderPreviews();
+      }).catch(function () { showMsg("Could not read a photo.", true); });
+    });
+  };
+
+  function resizePhoto(file) {
+    return new Promise(function (resolve, reject) {
+      var img = new Image();
+      var url = URL.createObjectURL(file);
+      img.onload = function () {
+        URL.revokeObjectURL(url);
+        var max = MOCK ? 800 : 1600;
+        var scale = Math.min(1, max / Math.max(img.width, img.height));
+        var c = document.createElement("canvas");
+        c.width = Math.round(img.width * scale); c.height = Math.round(img.height * scale);
+        c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+        resolve(c.toDataURL("image/jpeg", 0.82));
+      };
+      img.onerror = reject;
+      img.src = url;
+    });
+  }
+
+  function renderPreviews() {
+    $("previews").innerHTML = photoFiles.map(function (p) {
+      return '<img src="' + p.dataUrl + '" alt="Listing photo preview">';
+    }).join("");
+  }
+
+  function showMsg(text, isErr) {
+    $("msg").textContent = text;
+    $("msg").className = "msg " + (isErr ? "err" : "ok");
+  }
+
+  // ---- API (real Edge Function, or local mock with identical contract) ----
+  function api(action, payload) {
+    if (MOCK) return mockApi(action, payload);
+    var cfg = window.CLASSICS_CONFIG || {};
+    if (!cfg.ownerEndpoint) return Promise.reject(new Error("Posting is not switched on yet."));
+    return fetch(cfg.ownerEndpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "X-Owner-Token": token },
+      body: JSON.stringify(Object.assign({ action: action }, payload || {}))
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) {
+        if (!r.ok) throw new Error(j.error || ("Request failed (" + r.status + ")"));
+        return j;
+      });
+    });
+  }
+
+  // Mock backend: localStorage only, never touches the live site. The mock
+  // token check exists so unauthorized-write behavior is testable offline.
+  function mockApi(action, payload) {
+    return new Promise(function (resolve, reject) {
+      setTimeout(function () {
+        if (token !== "mock-owner-token") return reject(new Error("Unauthorized"));
+        var rows = [];
+        try { rows = JSON.parse(localStorage.getItem("classics_mock_listings") || "[]"); } catch (e) {}
+        function save() { localStorage.setItem("classics_mock_listings", JSON.stringify(rows)); }
+        if (action === "create") {
+          var v = core.validateListing(payload);
+          if (!v.ok) return reject(new Error(v.errors.join("\n")));
+          var row = Object.assign({ id: "mock-" + Date.now(), status: "live", created_at: new Date().toISOString() }, v.value);
+          rows.unshift(row); save(); return resolve({ listing: row });
+        }
+        if (action === "list") return resolve({ listings: rows });
+        if (action === "mark_sold" || action === "delete") {
+          var i = rows.findIndex(function (r) { return r.id === payload.id; });
+          if (i === -1) return reject(new Error("Listing not found"));
+          if (action === "delete") rows.splice(i, 1); else rows[i].status = "sold";
+          save(); return resolve({ ok: true });
+        }
+        reject(new Error("Unknown action"));
+      }, 30);
+    });
+  }
+
+  $("save").onclick = function () {
+    if (!token) return showMsg("This link is missing its private key. Open the private link you were sent.", true);
+    var input = {
+      category: tab, title: $("title").value, price: $("price").value,
+      location: $("location").value, detail: $("detail").value,
+      photos: photoFiles.map(function (p) { return p.dataUrl; })
+    };
+    var v = core.validateListing(input);
+    if (!v.ok) return showMsg(v.errors.join("\n"), true);
+    $("save").disabled = true;
+    showMsg("Posting…", false);
+    api("create", input).then(function () {
+      showMsg("Posted. It's live in " + v.value.category + " on Tape Bridge Classics.", false);
+      $("title").value = $("price").value = $("location").value = $("detail").value = "";
+      photoFiles = []; renderPreviews();
+      loadMine();
+    }).catch(function (e) {
+      showMsg(e.message || "Could not post. Try again.", true);
+    }).finally(function () { $("save").disabled = false; });
+  };
+
+  function loadMine() {
+    if (!token) { $("mineList").innerHTML = '<p class="sub">Open your private link to see your listings.</p>'; return; }
+    api("list").then(function (j) {
+      var rows = j.listings || [];
+      if (!rows.length) { $("mineList").innerHTML = '<p class="sub">Nothing posted from here yet.</p>'; return; }
+      $("mineList").innerHTML = rows.map(function (r) {
+        var img = (r.photos || []).map(core.safePhotoUrl).filter(Boolean)[0] || "";
+        return '<div class="row">' + (img ? '<img src="' + core.escapeHtml(img) + '" alt="">' : "") +
+          '<div><div class="t">' + core.escapeHtml(r.title) + '</div>' +
+          '<div class="p">' + core.formatPrice(r.price) + '</div>' +
+          '<div class="s">' + core.escapeHtml(r.category) + (r.status === "sold" ? " · Sold" : " · Live") + "</div></div>" +
+          '<div class="acts">' +
+          (r.status !== "sold" ? '<button data-sold="' + core.escapeHtml(r.id) + '">Mark sold</button>' : "") +
+          '<button data-del="' + core.escapeHtml(r.id) + '">Delete</button></div></div>';
+      }).join("");
+      $("mineList").querySelectorAll("[data-sold]").forEach(function (b) {
+        b.onclick = function () { api("mark_sold", { id: b.dataset.sold }).then(loadMine).catch(function (e) { showMsg(e.message, true); }); };
+      });
+      $("mineList").querySelectorAll("[data-del]").forEach(function (b) {
+        b.onclick = function () {
+          if (!confirm("Delete this listing from the site?")) return;
+          api("delete", { id: b.dataset.del }).then(loadMine).catch(function (e) { showMsg(e.message, true); });
+        };
+      });
+    }).catch(function (e) {
+      $("mineList").innerHTML = '<p class="sub">' + core.escapeHtml(e.message || "Could not load your listings.") + "</p>";
+    });
+  }
+
+  loadMine();
+})();
+</script>
+</body></html>
