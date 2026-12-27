@@ -31,7 +31,7 @@ check("cardHtml matches existing card structure", () => {
     photos: ["https://example.supabase.co/a.jpg", "https://example.supabase.co/b.jpg",
              "https://example.supabase.co/c.jpg", "https://example.supabase.co/d.jpg"],
   });
-  assert.ok(html.includes('<article class="slot" style="border-style:solid">'));
+  assert.ok(html.includes('<article class="slot" data-listing-id="" style="border-style:solid">'));
   assert.ok(html.includes('style="height:208px"'));
   assert.ok(html.includes('<span class="badge">4 photos · tap to view</span>'));
   assert.ok(html.includes("grid-template-columns:repeat(4,1fr);gap:6px;padding:8px 8px 0"));
@@ -41,6 +41,9 @@ check("cardHtml matches existing card structure", () => {
   assert.ok(html.includes("🚚 Delivery available — free within 50 miles"));
   assert.ok(html.includes('href="payment.html"'));
   assert.ok(html.includes("Payment options →"));
+  assert.ok(html.includes("Reserve with $500 deposit"));
+  assert.ok(html.includes("Full price must be paid before vehicle delivered and title transferred"));
+  assert.ok(html.includes("seller/owner is not paid until the vehicle is delivered"));
 });
 
 check("single-photo card uses Tap to view badge and no thumbnail strip", () => {

@@ -44,6 +44,37 @@
   var BASE_COUNTS = { "Classic Cars": 0, "RVs": 0, "Mobile Stages": 0 };
   EXISTING_LISTINGS.forEach(function (l) { BASE_COUNTS[l.category]++; });
 
+  var DEPOSIT_LINKS = {
+    "existing-1972-dodge-charger": { url: "https://buy.stripe.com/14A9AV1ymfVW9SS7593VC02", amount: 500 },
+    "existing-1965-ford-mustang-convertible": { url: "https://buy.stripe.com/3cI5kF2Cq4de0iiahl3VC04", amount: 500 },
+    "existing-1976-ford-f-100": { url: "https://buy.stripe.com/cNiaEZ1ymfVW5CCblp3VC06", amount: 500 },
+    "existing-1979-chevrolet-camaro": { url: "https://buy.stripe.com/3cI9AV2Cq256d54ahl3VC05", amount: 500 },
+    "existing-1974-pontiac-lemans-gt": { url: "https://buy.stripe.com/9B63cxel8cJK0ii1KP3VC03", amount: 500 },
+    "existing-1992-ford-mustang-gt": { url: "https://buy.stripe.com/3cIfZj3GudNOc10dtx3VC09", amount: 500 },
+    "existing-1971-oldsmobile-442": { url: "https://buy.stripe.com/14A4gB7WK7pq0ii7593VC07", amount: 500 },
+    "existing-1971-chevrolet-chevelle-ss": { url: "https://buy.stripe.com/00wbJ3el85hi2qq9dh3VC08", amount: 500 },
+    "existing-1931-ford-model-a-pickup": { url: "https://buy.stripe.com/9B67sN3Gu8tughg6153VC0a", amount: 500 },
+    "existing-1947-willys-cj-2a": { url: "https://buy.stripe.com/8x26oJcd0dNOd54blp3VC0b", amount: 500 },
+    "existing-2019-forest-river-grey-wolf-limited": { url: "https://buy.stripe.com/14AeVfb8W256d549dh3VC0c", amount: 500 },
+    "existing-stageline-sl75": { url: "https://buy.stripe.com/bJecN76SG6lm1mm4X13VC0d", amount: 2500 },
+    "existing-stageline-sl100": { url: "https://buy.stripe.com/3cIcN73Guh002qqblp3VC0e", amount: 2500 },
+    "existing-stageline-sl260": { url: "https://buy.stripe.com/3cI14p6SGaBCc10ahl3VC0f", amount: 2500 },
+    "existing-stageline-sl320": { url: "https://buy.stripe.com/00w8wRdh4bFGc10blp3VC0h", amount: 2500 },
+    "ba45d3e6-3da7-405a-adb4-23e1c8e68fe1": { url: "https://buy.stripe.com/bJedRb0ui6lm4yycpt3VC0g", amount: 500 },
+    "f05eee43-4e54-4ca8-a528-7eff42c38c06": { url: "https://buy.stripe.com/aFa8wR2Cq4dee98cpt3VC0i", amount: 500 },
+    "a2a40c36-4ef4-48a1-ba77-5188d13da13e": { url: "https://buy.stripe.com/fZubJ33Guh00e980GL3VC0j", amount: 500 },
+    "generic-vehicle-rv": { url: "https://buy.stripe.com/bJe7sNel87pqe98blp3VC0k", amount: 500 },
+    "generic-stage": { url: "https://buy.stripe.com/eVq3cxel8h00e987593VC0l", amount: 2500 },
+  };
+  function depositFor(l) {
+    if (!l || l.status === "sold") return null;
+    return DEPOSIT_LINKS[l.id] || (l.category === "Mobile Stages" ? DEPOSIT_LINKS["generic-stage"] : DEPOSIT_LINKS["generic-vehicle-rv"]);
+  }
+  function depositButtonHtml(l) {
+    var d = depositFor(l); if (!d) return '<p style="font-weight:700;color:var(--accent2)">SOLD — call (346) 939-3015 about similar units</p>';
+    return '<p style="margin:14px 0 6px"><a href="' + d.url + '" target="_blank" rel="noopener" style="display:block;text-align:center;background:var(--accent);color:#fff;border-radius:999px;padding:13px 18px;font-weight:800;text-decoration:none">Reserve with $' + d.amount.toLocaleString() + ' deposit</a></p>' +
+      '<p style="font-size:13px;line-height:1.45;color:var(--dim)">Deposit reserves this unit and is applied to the purchase price. Tape Bridge Classics holds the buyer\'s money; the seller/owner is not paid until the vehicle is delivered. Full price must be paid before vehicle delivered and title transferred. Balance by ACH, wire, or cash in person.</p>';
+  }
   function existingById(id) {
     for (var i = 0; i < EXISTING_LISTINGS.length; i++) {
       if (EXISTING_LISTINGS[i].id === id) return EXISTING_LISTINGS[i];
@@ -127,7 +158,7 @@
     }
     var detailLine = [l.location, l.detail].filter(function (x) { return x && String(x).trim(); })
       .map(escapeHtml).join(" · ");
-    return '<article class="slot" style="border-style:solid">' +
+    return '<article class="slot" data-listing-id="' + escapeHtml(l.id || "") + '" style="border-style:solid">' +
       '<div class="ph" data-gallery="' + escapeHtml(JSON.stringify(photos)) + '" data-gallery-title="' + title +
       '" style="cursor:pointer"><img src="' + escapeHtml(photos[0]) + '" alt="' + title + '" style="height:208px">' +
       '<span class="badge">' + badge + "</span>" + (l.status === "sold" ? '<span class="badge" style="left:auto;right:10px;background:#e1062c;color:#fff;font-size:15px">SOLD</span>' : "") + "</div>" + thumbs +
@@ -136,6 +167,7 @@
       (detailLine ? "<p>" + detailLine + "</p>" : "") +
       (LISTING_DESCRIPTIONS[String(l.title || "").trim().toLowerCase()] && !l.detail ? "<p>" + escapeHtml(LISTING_DESCRIPTIONS[String(l.title || "").trim().toLowerCase()]) + "</p>" : "") +
       '<div class="free">🚚 Delivery available — free within 50 miles</div>' +
+      depositButtonHtml(l) +
       '<p><a href="payment.html" style="color:var(--accent2);font-weight:700">Payment options →</a></p>' +
       "</div></article>";
   }
@@ -173,7 +205,7 @@
     isExistingListingId: isExistingListingId,
     MAX_PHOTOS: MAX_PHOTOS, MAX_PHOTO_BYTES: MAX_PHOTO_BYTES, ALLOWED_PHOTO_TYPES: ALLOWED_PHOTO_TYPES,
     escapeHtml: escapeHtml, formatPrice: formatPrice, safePhotoUrl: safePhotoUrl,
-    validateListing: validateListing, cardHtml: cardHtml, countsWith: countsWith, extractOwnerToken: extractOwnerToken
+    validateListing: validateListing, cardHtml: cardHtml, depositFor: depositFor, depositButtonHtml: depositButtonHtml, DEPOSIT_LINKS: DEPOSIT_LINKS, countsWith: countsWith, extractOwnerToken: extractOwnerToken
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.ClassicsCore = api;
