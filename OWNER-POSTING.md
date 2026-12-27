@@ -1,7 +1,8 @@
 # Tape Bridge Classics — private owner-link posting
 
-Status: **built and mock-tested on branch `owner-private-link`. NOT deployed.**
-DW must see the test result and approve before anything goes live.
+Status: **backend connected in separate Classics Supabase project;
+site deploy + owner token are the final go-live steps (DW approved
+Dec 26, 2026).**
 
 ## What DW experiences
 
@@ -42,11 +43,10 @@ accept uploads by itself, so writes go through a serverless backend:
   Card markup mirrors existing cards exactly; user text is escaped and
   photo URLs are allow-listed (https / data:image in mock only).
 
-Backend choice: reuse DW's existing TapeBridge Supabase project
-(`twakiosbprqqnkepexjp`, already runs an `owner-pin` Edge Function) —
-no new account or bill. A separate Supabase project for Classics is a
-cleaner long-term home if DW prefers; the code only needs new config
-values. Vercel connector is not connected and Cloudflare is not set up,
+Backend choice: DW directed Classics be kept separate from TapeBridge
+(Dec 26, 2026), so this runs in its own Supabase project
+`tape-bridge-classics` (`qbfdyctdysnuhmhkxopy`, East US, Free plan).
+The TapeBridge recruiting backend is untouched. Vercel connector is not connected and Cloudflare is not set up,
 so neither was used.
 
 ## Go-live checklist (after DW approves the test)
