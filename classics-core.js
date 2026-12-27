@@ -30,7 +30,7 @@
     { id: "existing-1974-pontiac-lemans-gt", title: "1974 Pontiac LeMans GT", price: 9300, category: "Classic Cars", image: "img/lemans74-2.jpg" },
     { id: "existing-1992-ford-mustang-gt", title: "1992 Ford Mustang GT", price: 8700, category: "Classic Cars", image: "img/mustang92-1.jpg" },
     { id: "existing-1971-oldsmobile-442", title: "1971 Oldsmobile 442", price: 21800, category: "Classic Cars", image: "img/olds442-1.jpg" },
-    { id: "existing-1971-chevrolet-chevelle-ss", title: "1970 Chevrolet Chevelle SS", price: 31000, category: "Classic Cars", image: "img/chevelle-1.jpg" },
+    { id: "existing-1971-chevrolet-chevelle-ss", title: "1971 Chevrolet Chevelle SS", price: 31000, category: "Classic Cars", image: "img/chevelle-1.jpg" },
     { id: "existing-1931-ford-model-a-pickup", title: "1931 Ford Model A Pickup", price: 7500, category: "Classic Cars", image: "img/modela-8.jpg" },
     { id: "existing-1947-willys-cj-2a", title: "1947 Willys CJ-2A", price: 9800, category: "Classic Cars", image: "img/willys-1.jpg" },
     { id: "existing-2019-forest-river-grey-wolf-limited", title: "2019 Forest River Grey Wolf Limited", price: 6500, category: "RVs", image: "img/greywolf-9.jpg" },
@@ -103,13 +103,15 @@
   // Payment options link. Gallery opens via data attributes (no inline
   // onclick with user text, so quotes/XSS cannot break out).
   var LISTING_DESCRIPTIONS = {
+    "197o chevelle": "1970 Chevrolet Chevelle (not an SS) in Denton, Texas, powered by a 402 cubic-inch big block with a TH400 automatic and 3.73 gears. A distinct feature: it has a 1966 Chevelle rear end. Mechanically operational and verified with no problems.",
     "1926 t bucket": "Open-wheel 1926 T Bucket hot rod in Alpine, Texas. Light, loud, and built for cruising — tap the photo for a closer look, then use Payment options to make it yours. Mechanically operational and verified with no problems.",
     "1976 chevrolet c10": "Restored in 2019, this 1976 Chevrolet C10 pickup in Sealy, Texas shows just 87,000 original miles. The square-body Chevy everybody wants, with four photos in the gallery showing the truck from every side. Mechanically operational and verified with no problems."
   };
   function cardHtml(l) {
     var photos = (l.photos || []).map(safePhotoUrl).filter(Boolean);
     if (!photos.length) return "";
-    var title = escapeHtml(l.title);
+    var displayTitle = String(l.title || "").trim().toLowerCase() === "197o chevelle" ? "1970 Chevrolet Chevelle" : l.title;
+    var title = escapeHtml(displayTitle);
     var badge = photos.length > 1 ? photos.length + " photos · tap to view" : "Tap to view";
     var thumbs = "";
     if (photos.length > 1) {
