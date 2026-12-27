@@ -43,7 +43,7 @@ accept uploads by itself, so writes go through a serverless backend:
   photo URLs are allow-listed (https / data:image in mock only).
 
 Backend choice: reuse DW's existing TapeBridge Supabase project
-(`qvxiowflmqxelzjnoffb`, already runs an `owner-pin` Edge Function) —
+(`twakiosbprqqnkepexjp`, already runs an `owner-pin` Edge Function) —
 no new account or bill. A separate Supabase project for Classics is a
 cleaner long-term home if DW prefers; the code only needs new config
 values. Vercel connector is not connected and Cloudflare is not set up,
