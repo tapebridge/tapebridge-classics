@@ -41,7 +41,8 @@ check("cardHtml matches existing card structure", () => {
   assert.ok(html.includes("🚚 Delivery available — free within 50 miles"));
   assert.ok(html.includes('href="payment.html"'));
   assert.ok(html.includes("Payment options →"));
-  assert.ok(html.includes("Reserve with $500 deposit"));
+  assert.ok(html.includes(">Reserve</a>"));
+  assert.ok(!html.includes("Reserve with $"));
   assert.ok(html.includes("Full price must be paid before vehicle delivered and title transferred"));
   assert.ok(html.includes("seller/owner is not paid until the vehicle is delivered"));
 });
