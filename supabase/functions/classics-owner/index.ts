@@ -280,7 +280,7 @@ Deno.serve(async (req: Request) => {
   }
 
   if (action === "hide_existing" || action === "restore_existing") {
-    const listingId = String(body.listing_id ?? "");
+    const listingId = String(body.listing_id ?? body.id ?? "");
     const category = EXISTING_LISTINGS[listingId];
     if (!category) return json(req, 400, { error: "Unknown existing listing" });
     if (action === "hide_existing") {

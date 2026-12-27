@@ -87,8 +87,8 @@ section{scroll-margin-top:16px}
 <p class="note">This private link is only for you — don't share it. Anyone with the link could post to your site. If it ever leaks, it can be turned off and a new one issued.</p>
 </div>
 
-<script src="classics-config.js?v=20261226d"></script>
-<script src="classics-core.js?v=20261226d"></script>
+<script src="classics-config.js?v=20261226e"></script>
+<script src="classics-core.js?v=20261226e"></script>
 <script>
 (function () {
   "use strict";
@@ -231,9 +231,9 @@ section{scroll-margin-top:16px}
         }
         if (action === "list") return resolve({ listings: rows, hidden: hidden });
         if (action === "hide_existing" || action === "restore_existing") {
-          if (!core.isExistingListingId(payload.listing_id)) return reject(new Error("Unknown existing listing"));
-          if (action === "hide_existing" && hidden.indexOf(payload.listing_id) === -1) hidden.push(payload.listing_id);
-          if (action === "restore_existing") hidden = hidden.filter(function (id) { return id !== payload.listing_id; });
+          if (!core.isExistingListingId(payload.listing_id || payload.id)) return reject(new Error("Unknown existing listing"));
+          if (action === "hide_existing" && hidden.indexOf(payload.listing_id || payload.id) === -1) hidden.push(payload.listing_id || payload.id);
+          if (action === "restore_existing") hidden = hidden.filter(function (id) { return id !== (payload.listing_id || payload.id); });
           saveHidden(); return resolve({ ok: true, hidden: hidden });
         }
         if (action === "mark_sold" || action === "delete") {
@@ -250,7 +250,7 @@ section{scroll-margin-top:16px}
   $("save").onclick = function () {
     if (!token) return showMsg("This link is missing its private key. Open the private link you were sent.", true);
     var input = {
-      category: tab, title: $("title").value, price: $("price").value,
+      category: core.TAB_TO_CATEGORY[tab], tab: tab, title: $("title").value, price: $("price").value,
       location: $("location").value, detail: $("detail").value,
       photos: photoFiles.map(function (p) { return p.dataUrl; })
     };
@@ -324,7 +324,7 @@ section{scroll-margin-top:16px}
       b.onclick = function () {
         armConfirm(b, "Tap again to REMOVE", function () {
           manageMsg("Removing from site…", false);
-          api("hide_existing", { listing_id: b.dataset.remove }).then(function () { manageMsg("Removed from site. Restore it here anytime.", false); loadMine(); })
+          api("hide_existing", { id: b.dataset.remove, listing_id: b.dataset.remove }).then(function () { manageMsg("Removed from site. Restore it here anytime.", false); loadMine(); })
             .catch(function (e) { manageMsg(e.message || "Could not remove it. Try again.", true); loadMine(); });
         });
       };
@@ -332,7 +332,7 @@ section{scroll-margin-top:16px}
     $("mineList").querySelectorAll("[data-restore]").forEach(function (b) {
       b.onclick = function () {
         b.disabled = true; manageMsg("Restoring…", false);
-        api("restore_existing", { listing_id: b.dataset.restore }).then(function () { manageMsg("Restored to the site.", false); loadMine(); })
+        api("restore_existing", { id: b.dataset.restore, listing_id: b.dataset.restore }).then(function () { manageMsg("Restored to the site.", false); loadMine(); })
           .catch(function (e) { b.disabled = false; manageMsg(e.message || "Could not restore.", true); });
       };
     });
