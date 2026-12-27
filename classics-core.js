@@ -102,6 +102,10 @@
   // (first 4 thumbs), title, red price, detail line, free-delivery line,
   // Payment options link. Gallery opens via data attributes (no inline
   // onclick with user text, so quotes/XSS cannot break out).
+  var LISTING_DESCRIPTIONS = {
+    "1926 t bucket": "Open-wheel 1926 T Bucket hot rod in Alpine, Texas. Light, loud, and built for cruising — tap the photo for a closer look, then use Payment options to make it yours.",
+    "1976 chevrolet c10": "Classic 1976 Chevrolet C10 pickup in Sealy, Texas. The square-body Chevy everybody wants, with four photos in the gallery showing the truck from every side."
+  };
   function cardHtml(l) {
     var photos = (l.photos || []).map(safePhotoUrl).filter(Boolean);
     if (!photos.length) return "";
@@ -125,6 +129,7 @@
       '<div class="bd"><div class="cat">' + title + '</div>' +
       '<div class="price">' + formatPrice(l.price) + "</div>" +
       (detailLine ? "<p>" + detailLine + "</p>" : "") +
+      (LISTING_DESCRIPTIONS[String(l.title || "").trim().toLowerCase()] && !l.detail ? "<p>" + escapeHtml(LISTING_DESCRIPTIONS[String(l.title || "").trim().toLowerCase()]) + "</p>" : "") +
       '<div class="free">🚚 Free delivery within 500 miles</div>' +
       '<p><a href="payment.html" style="color:var(--accent2);font-weight:700">Payment options →</a></p>' +
       "</div></article>";
