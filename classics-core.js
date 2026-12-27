@@ -79,6 +79,10 @@
     return '<p style="margin:14px 0 6px"><a href="' + d.url + '" target="_blank" rel="noopener" style="display:block;text-align:center;background:var(--accent);color:#fff;border-radius:999px;padding:13px 18px;font-weight:800;text-decoration:none">Reserve</a></p>' +
       '<p style="font-size:13px;line-height:1.45;color:var(--dim)">Deposit reserves this unit and is applied to the purchase price. Tape Bridge Classics holds the buyer\'s money; the seller/owner is not paid until the vehicle is delivered. Full price must be paid before vehicle delivered and title transferred. Balance by ACH, wire, or cash in person.</p>';
   }
+  function offerButtonHtml(l) {
+    if (!l || l.status === "sold") return "";
+    return '<p style="margin:6px 0"><button type="button" data-offer-btn data-offer-title="' + escapeHtml(l.title||"") + '" data-offer-price="' + escapeHtml(formatPrice(l.price)) + '" style="display:block;width:100%;text-align:center;background:transparent;color:var(--accent2);border:2px solid var(--accent2);border-radius:999px;padding:11px 18px;font-weight:800;cursor:pointer;font-size:15px">Make Offer</button></p>';
+  }
   function existingById(id) {
     for (var i = 0; i < EXISTING_LISTINGS.length; i++) {
       if (EXISTING_LISTINGS[i].id === id) return EXISTING_LISTINGS[i];
@@ -171,7 +175,7 @@
       (detailLine ? "<p>" + detailLine + "</p>" : "") +
       (LISTING_DESCRIPTIONS[String(l.title || "").trim().toLowerCase()] && !l.detail ? "<p>" + escapeHtml(LISTING_DESCRIPTIONS[String(l.title || "").trim().toLowerCase()]) + "</p>" : "") +
       '<div class="free">🚚 Delivery available — free within 50 miles</div>' +
-      depositButtonHtml(l) +
+      depositButtonHtml(l) + offerButtonHtml(l) +
       '<p><a href="payment.html" style="color:var(--accent2);font-weight:700">Payment options →</a></p>' +
       "</div></article>";
   }
@@ -209,7 +213,7 @@
     isExistingListingId: isExistingListingId,
     MAX_PHOTOS: MAX_PHOTOS, MAX_PHOTO_BYTES: MAX_PHOTO_BYTES, ALLOWED_PHOTO_TYPES: ALLOWED_PHOTO_TYPES,
     escapeHtml: escapeHtml, formatPrice: formatPrice, safePhotoUrl: safePhotoUrl,
-    validateListing: validateListing, cardHtml: cardHtml, depositFor: depositFor, depositButtonHtml: depositButtonHtml, DEPOSIT_LINKS: DEPOSIT_LINKS, countsWith: countsWith, extractOwnerToken: extractOwnerToken
+    validateListing: validateListing, cardHtml: cardHtml, depositFor: depositFor, depositButtonHtml: depositButtonHtml, offerButtonHtml: offerButtonHtml, DEPOSIT_LINKS: DEPOSIT_LINKS, countsWith: countsWith, extractOwnerToken: extractOwnerToken
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.ClassicsCore = api;
