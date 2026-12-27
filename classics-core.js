@@ -103,8 +103,8 @@
   // Payment options link. Gallery opens via data attributes (no inline
   // onclick with user text, so quotes/XSS cannot break out).
   var LISTING_DESCRIPTIONS = {
-    "1926 t bucket": "Open-wheel 1926 T Bucket hot rod in Alpine, Texas. Light, loud, and built for cruising — tap the photo for a closer look, then use Payment options to make it yours.",
-    "1976 chevrolet c10": "Restored in 2019, this 1976 Chevrolet C10 pickup in Sealy, Texas shows just 87,000 original miles. The square-body Chevy everybody wants, with four photos in the gallery showing the truck from every side."
+    "1926 t bucket": "Open-wheel 1926 T Bucket hot rod in Alpine, Texas. Light, loud, and built for cruising — tap the photo for a closer look, then use Payment options to make it yours. Mechanically operational and verified with no problems.",
+    "1976 chevrolet c10": "Restored in 2019, this 1976 Chevrolet C10 pickup in Sealy, Texas shows just 87,000 original miles. The square-body Chevy everybody wants, with four photos in the gallery showing the truck from every side. Mechanically operational and verified with no problems."
   };
   function cardHtml(l) {
     var photos = (l.photos || []).map(safePhotoUrl).filter(Boolean);
