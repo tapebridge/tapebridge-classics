@@ -6,7 +6,8 @@
 // only its SHA-256 hash lives in public.classics_owner_tokens, so a token
 // can be revoked/rotated by updating that table.
 //
-// Actions (POST JSON, header X-Owner-Token): create | list | mark_sold | delete
+// Actions (POST JSON, header X-Owner-Token):
+//   create | list | mark_sold | delete | hide_existing | restore_existing
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -22,6 +23,23 @@ const TAB_TO_CATEGORY: Record<string, string> = {
   Vehicles: "Classic Cars",
   RVs: "RVs",
   Stages: "Mobile Stages",
+};
+// Allowlist of the 13 hardcoded listings the owner may remove/restore.
+// Must match EXISTING_LISTINGS in classics-core.js (IDs are stable).
+const EXISTING_LISTINGS: Record<string, string> = {
+  "existing-1976-ford-f-100": "Classic Cars",
+  "existing-1979-chevrolet-camaro": "Classic Cars",
+  "existing-1974-pontiac-lemans-gt": "Classic Cars",
+  "existing-1992-ford-mustang-gt": "Classic Cars",
+  "existing-1971-oldsmobile-442": "Classic Cars",
+  "existing-1971-chevrolet-chevelle-ss": "Classic Cars",
+  "existing-1931-ford-model-a-pickup": "Classic Cars",
+  "existing-1947-willys-cj-2a": "Classic Cars",
+  "existing-2019-forest-river-grey-wolf-limited": "RVs",
+  "existing-stageline-sl75": "Mobile Stages",
+  "existing-stageline-sl100": "Mobile Stages",
+  "existing-stageline-sl260": "Mobile Stages",
+  "existing-stageline-sl320": "Mobile Stages",
 };
 const MAX_PHOTOS = 10;
 const MAX_PHOTO_BYTES = 6 * 1024 * 1024; // after client-side resize
@@ -177,7 +195,7 @@ Deno.serve(async (req: Request) => {
   if (req.method !== "POST") return json(req, 405, { error: "Method not allowed" });
 
   const tokenId = await authenticate(req);
-  if (!tokenId) return json(req, 401, { error: "Unauthorized" });
+  if (!tokenId) return json(req, 401, { error: "This private link isn't valid anymore." });
 
   let body: Record<string, unknown>;
   try {
@@ -188,11 +206,16 @@ Deno.serve(async (req: Request) => {
   const action = String(body.action ?? "");
 
   if (action === "list") {
-    const r = await rest(
-      "classics_listings?select=id,category,title,price,location,detail,photos,status,created_at&order=created_at.desc&limit=200",
-    );
-    if (!r.ok) return json(req, 502, { error: "Could not load listings" });
-    return json(req, 200, { listings: await r.json() });
+    const [r, h] = await Promise.all([
+      rest("classics_listings?select=id,category,title,price,location,detail,photos,status,created_at&order=created_at.desc&limit=200"),
+      rest("classics_hidden_listings?select=listing_id&order=hidden_at.desc"),
+    ]);
+    if (!r.ok || !h.ok) return json(req, 502, { error: "Could not load listings" });
+    const hiddenRows = await h.json();
+    const hidden = Array.isArray(hiddenRows)
+      ? hiddenRows.map((x: { listing_id: string }) => x.listing_id).filter((id: string) => id in EXISTING_LISTINGS)
+      : [];
+    return json(req, 200, { listings: await r.json(), hidden });
   }
 
   if (await rateLimited(`token:${tokenId}`)) {
@@ -253,6 +276,26 @@ Deno.serve(async (req: Request) => {
     if (Array.isArray(rows) && rows[0]?.photos) {
       for (const u of rows[0].photos) await deletePhotoByUrl(String(u));
     }
+    return json(req, 200, { ok: true });
+  }
+
+  if (action === "hide_existing" || action === "restore_existing") {
+    const listingId = String(body.listing_id ?? "");
+    const category = EXISTING_LISTINGS[listingId];
+    if (!category) return json(req, 400, { error: "Unknown existing listing" });
+    if (action === "hide_existing") {
+      const r = await rest("classics_hidden_listings", {
+        method: "POST",
+        headers: { Prefer: "resolution=merge-duplicates" },
+        body: JSON.stringify({ listing_id: listingId, category, hidden_at: new Date().toISOString() }),
+      });
+      if (!r.ok) return json(req, 502, { error: "Could not remove listing" });
+      return json(req, 200, { ok: true });
+    }
+    const r = await rest(`classics_hidden_listings?listing_id=eq.${encodeURIComponent(listingId)}`, {
+      method: "DELETE",
+    });
+    if (!r.ok) return json(req, 502, { error: "Could not restore listing" });
     return json(req, 200, { ok: true });
   }
 

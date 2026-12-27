@@ -74,4 +74,55 @@ check("formatPrice", () => {
   assert.equal(core.formatPrice("nope"), "");
 });
 
+check("placeholders are labelled examples with per-tab prices", () => {
+  assert.equal(core.TAB_PLACEHOLDERS["Vehicles"].title, "Example: 1976 Ford F-100");
+  assert.equal(core.TAB_PLACEHOLDERS["Vehicles"].price, "Example: $8,500");
+  assert.equal(core.TAB_PLACEHOLDERS["RVs"].price, "Example: $6,500");
+  assert.equal(core.TAB_PLACEHOLDERS["Stages"].title, "Example: Stageline SL100");
+  assert.equal(core.TAB_PLACEHOLDERS["Stages"].price, "Example: $115,000");
+  for (const tab of ["Vehicles", "RVs", "Stages"]) {
+    assert.ok(core.TAB_PLACEHOLDERS[tab].title.startsWith("Example: "));
+    assert.ok(core.TAB_PLACEHOLDERS[tab].price.startsWith("Example: "));
+  }
+});
+
+check("existing listings metadata is the 13 hardcoded listings", () => {
+  assert.equal(core.EXISTING_LISTINGS.length, 13);
+  assert.deepEqual(core.BASE_COUNTS, { "Classic Cars": 8, "RVs": 1, "Mobile Stages": 4 });
+  const ids = core.EXISTING_LISTINGS.map((l) => l.id);
+  assert.equal(new Set(ids).size, 13);
+  for (const l of core.EXISTING_LISTINGS) {
+    assert.ok(l.id.startsWith("existing-"), l.id);
+    assert.ok(core.CATEGORIES.includes(l.category), l.id);
+    assert.ok(l.title.length > 0 && l.price > 0 && l.image.startsWith("img/"), l.id);
+  }
+  assert.equal(core.existingById("existing-stageline-sl100").price, 115000);
+  assert.equal(core.existingById("existing-2019-forest-river-grey-wolf-limited").category, "RVs");
+});
+
+check("hide allowlist accepts only existing listing IDs", () => {
+  assert.equal(core.isExistingListingId("existing-1976-ford-f-100"), true);
+  assert.equal(core.isExistingListingId("existing-stageline-sl320"), true);
+  assert.equal(core.isExistingListingId("existing-not-a-listing"), false);
+  assert.equal(core.isExistingListingId("1976-ford-f-100"), false);
+  assert.equal(core.isExistingListingId(""), false);
+  assert.equal(core.isExistingListingId(null), false);
+});
+
+check("countsWith subtracts hidden existing listings per category", () => {
+  assert.deepEqual(core.countsWith([], []),
+    { "Classic Cars": 8, "RVs": 1, "Mobile Stages": 4, All: 13 });
+  assert.deepEqual(core.countsWith([], ["existing-1976-ford-f-100"]),
+    { "Classic Cars": 7, "RVs": 1, "Mobile Stages": 4, All: 12 });
+  assert.deepEqual(
+    core.countsWith(
+      [{ category: "RVs", status: "live" }],
+      ["existing-2019-forest-river-grey-wolf-limited", "existing-stageline-sl75", "existing-stageline-sl75", "bogus-id"]),
+    { "Classic Cars": 8, "RVs": 1, "Mobile Stages": 3, All: 12 });
+  // Hiding everything floors at zero, never negative.
+  const all = core.EXISTING_LISTINGS.map((l) => l.id);
+  assert.deepEqual(core.countsWith([], all),
+    { "Classic Cars": 0, "RVs": 0, "Mobile Stages": 0, All: 0 });
+});
+
 console.log(`\n${passed} tests passed`);

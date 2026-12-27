@@ -10,8 +10,45 @@
     "Stages": "Mobile Stages"
   };
   var CATEGORIES = ["Classic Cars", "RVs", "Mobile Stages"];
-  // Hardcoded listings already on the public site (Dec 26, 2026).
-  var BASE_COUNTS = { "Classic Cars": 8, "RVs": 1, "Mobile Stages": 4 };
+  var CATEGORY_TO_TAB = { "Classic Cars": "Vehicles", "RVs": "RVs", "Mobile Stages": "Stages" };
+
+  // Example placeholders are labelled as examples so they cannot be read
+  // as a listing already sitting under each tab (DW feedback, Dec 26 2026).
+  var TAB_PLACEHOLDERS = {
+    "Vehicles": { label: "Vehicle", title: "Example: 1976 Ford F-100", price: "Example: $8,500" },
+    "RVs": { label: "RV", title: "Example: 2019 Forest River Grey Wolf", price: "Example: $6,500" },
+    "Stages": { label: "Stage", title: "Example: Stageline SL100", price: "Example: $115,000" }
+  };
+
+  // The 13 hardcoded listings already on the public site (Dec 26, 2026).
+  // Single source of truth for owner-page management, hide/restore
+  // allowlisting, and public counts. IDs are stable — never rename them,
+  // or a removed listing could not be restored.
+  var EXISTING_LISTINGS = [
+    { id: "existing-1976-ford-f-100", title: "1976 Ford F-100", price: 8500, category: "Classic Cars", image: "img/fordf100-76.jpg" },
+    { id: "existing-1979-chevrolet-camaro", title: "1979 Chevrolet Camaro", price: 13000, category: "Classic Cars", image: "img/camaro79-3.jpg" },
+    { id: "existing-1974-pontiac-lemans-gt", title: "1974 Pontiac LeMans GT", price: 9300, category: "Classic Cars", image: "img/lemans74-2.jpg" },
+    { id: "existing-1992-ford-mustang-gt", title: "1992 Ford Mustang GT", price: 8700, category: "Classic Cars", image: "img/mustang92-1.jpg" },
+    { id: "existing-1971-oldsmobile-442", title: "1971 Oldsmobile 442", price: 21800, category: "Classic Cars", image: "img/olds442-1.jpg" },
+    { id: "existing-1971-chevrolet-chevelle-ss", title: "1971 Chevrolet Chevelle SS", price: 31000, category: "Classic Cars", image: "img/chevelle-1.jpg" },
+    { id: "existing-1931-ford-model-a-pickup", title: "1931 Ford Model A Pickup", price: 7500, category: "Classic Cars", image: "img/modela-8.jpg" },
+    { id: "existing-1947-willys-cj-2a", title: "1947 Willys CJ-2A", price: 9800, category: "Classic Cars", image: "img/willys-1.jpg" },
+    { id: "existing-2019-forest-river-grey-wolf-limited", title: "2019 Forest River Grey Wolf Limited", price: 6500, category: "RVs", image: "img/greywolf-9.jpg" },
+    { id: "existing-stageline-sl75", title: "Stageline SL75", price: 65000, category: "Mobile Stages", image: "img/sl75.jpg" },
+    { id: "existing-stageline-sl100", title: "Stageline SL100", price: 115000, category: "Mobile Stages", image: "img/sl100.jpg" },
+    { id: "existing-stageline-sl260", title: "Stageline SL260", price: 160000, category: "Mobile Stages", image: "img/sl260.webp" },
+    { id: "existing-stageline-sl320", title: "Stageline SL320", price: 290000, category: "Mobile Stages", image: "img/sl320.jpg" }
+  ];
+  var BASE_COUNTS = { "Classic Cars": 0, "RVs": 0, "Mobile Stages": 0 };
+  EXISTING_LISTINGS.forEach(function (l) { BASE_COUNTS[l.category]++; });
+
+  function existingById(id) {
+    for (var i = 0; i < EXISTING_LISTINGS.length; i++) {
+      if (EXISTING_LISTINGS[i].id === id) return EXISTING_LISTINGS[i];
+    }
+    return null;
+  }
+  function isExistingListingId(id) { return !!existingById(id); }
 
   var MAX_PHOTOS = 10;
   var MAX_PHOTO_BYTES = 15 * 1024 * 1024; // before client-side resize
@@ -93,8 +130,17 @@
       "</div></article>";
   }
 
-  function countsWith(dynamicListings) {
+  // Counts = existing hardcoded listings, minus any the owner removed
+  // (hiddenIds), plus live owner-posted dynamic listings.
+  function countsWith(dynamicListings, hiddenIds) {
     var counts = { "Classic Cars": BASE_COUNTS["Classic Cars"], "RVs": BASE_COUNTS["RVs"], "Mobile Stages": BASE_COUNTS["Mobile Stages"] };
+    var seen = {};
+    (hiddenIds || []).forEach(function (id) {
+      if (seen[id]) return;
+      seen[id] = true;
+      var existing = existingById(id);
+      if (existing && counts[existing.category] > 0) counts[existing.category]--;
+    });
     (dynamicListings || []).forEach(function (l) {
       if (l.status && l.status !== "live") return;
       if (counts.hasOwnProperty(l.category)) counts[l.category]++;
@@ -104,7 +150,10 @@
   }
 
   var api = {
-    TAB_TO_CATEGORY: TAB_TO_CATEGORY, CATEGORIES: CATEGORIES, BASE_COUNTS: BASE_COUNTS,
+    TAB_TO_CATEGORY: TAB_TO_CATEGORY, CATEGORY_TO_TAB: CATEGORY_TO_TAB,
+    TAB_PLACEHOLDERS: TAB_PLACEHOLDERS, CATEGORIES: CATEGORIES, BASE_COUNTS: BASE_COUNTS,
+    EXISTING_LISTINGS: EXISTING_LISTINGS, existingById: existingById,
+    isExistingListingId: isExistingListingId,
     MAX_PHOTOS: MAX_PHOTOS, MAX_PHOTO_BYTES: MAX_PHOTO_BYTES, ALLOWED_PHOTO_TYPES: ALLOWED_PHOTO_TYPES,
     escapeHtml: escapeHtml, formatPrice: formatPrice, safePhotoUrl: safePhotoUrl,
     validateListing: validateListing, cardHtml: cardHtml, countsWith: countsWith
