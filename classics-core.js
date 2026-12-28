@@ -25,6 +25,7 @@
   // allowlisting, and public counts. IDs are stable — never rename them,
   // or a removed listing could not be restored.
   var EXISTING_LISTINGS = [
+    { id: "existing-1983-ford-mustang-gt", title: "1983 Ford Mustang GT Foxbody", price: 8900, category: "Classic Cars", image: "img/mustang83-1.jpg" },
     { id: "existing-1978-pontiac-firebird", title: "1978 Pontiac Firebird", price: 16500, category: "Classic Cars", image: "img/firebird78-1.jpg" },
     { id: "existing-1991-chevrolet-camaro", title: "1991 Chevrolet Camaro RS", price: 8500, category: "Classic Cars", image: "img/camaro91-1.jpg" },
     { id: "existing-1966-chevrolet-impala-sport-coupe", title: "1966 Chevrolet Impala Sport Coupe", price: 9500, category: "Classic Cars", image: "img/impala66-1.jpg" },
@@ -48,6 +49,7 @@
   EXISTING_LISTINGS.forEach(function (l) { BASE_COUNTS[l.category]++; });
 
   var DEPOSIT_LINKS = {
+    "existing-1983-ford-mustang-gt": { url: "https://buy.stripe.com/14AfZjcd01125CCcpt3VC0p", amount: 500 },
     "existing-1978-pontiac-firebird": { url: "https://buy.stripe.com/6oU7sN2Cq5hi0iiexB3VC0o", amount: 500 },
     "existing-1991-chevrolet-camaro": { url: "https://buy.stripe.com/4gM9AVel8256fdc7593VC0n", amount: 500 },
     "existing-1966-chevrolet-impala-sport-coupe": { url: "https://buy.stripe.com/6oU6oJ6SG7pq0ii6153VC0m", amount: 500 },

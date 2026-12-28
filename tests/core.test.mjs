@@ -70,7 +70,7 @@ check("countsWith adds dynamic live listings per category, ignores sold", () => 
     { category: "Mobile Stages", status: "live" },
     { category: "RVs", status: "sold" },
   ]);
-  assert.deepEqual(c, { "Classic Cars": 14, "RVs": 1, "Mobile Stages": 5, All: 20 });
+  assert.deepEqual(c, { "Classic Cars": 15, "RVs": 1, "Mobile Stages": 5, All: 21 });
 });
 
 check("formatPrice", () => {
@@ -90,11 +90,11 @@ check("placeholders are labelled examples with per-tab prices", () => {
   }
 });
 
-check("existing listings metadata is the 18 hardcoded listings", () => {
-  assert.equal(core.EXISTING_LISTINGS.length, 18);
-  assert.deepEqual(core.BASE_COUNTS, { "Classic Cars": 13, "RVs": 1, "Mobile Stages": 4 });
+check("existing listings metadata is the 19 hardcoded listings", () => {
+  assert.equal(core.EXISTING_LISTINGS.length, 19);
+  assert.deepEqual(core.BASE_COUNTS, { "Classic Cars": 14, "RVs": 1, "Mobile Stages": 4 });
   const ids = core.EXISTING_LISTINGS.map((l) => l.id);
-  assert.equal(new Set(ids).size, 18);
+  assert.equal(new Set(ids).size, 19);
   for (const l of core.EXISTING_LISTINGS) {
     assert.ok(l.id.startsWith("existing-"), l.id);
     assert.ok(core.CATEGORIES.includes(l.category), l.id);
@@ -115,14 +115,14 @@ check("hide allowlist accepts only existing listing IDs", () => {
 
 check("countsWith subtracts hidden existing listings per category", () => {
   assert.deepEqual(core.countsWith([], []),
-    { "Classic Cars": 13, "RVs": 1, "Mobile Stages": 4, All: 18 });
+    { "Classic Cars": 14, "RVs": 1, "Mobile Stages": 4, All: 19 });
   assert.deepEqual(core.countsWith([], ["existing-1976-ford-f-100"]),
-    { "Classic Cars": 12, "RVs": 1, "Mobile Stages": 4, All: 17 });
+    { "Classic Cars": 13, "RVs": 1, "Mobile Stages": 4, All: 18 });
   assert.deepEqual(
     core.countsWith(
       [{ category: "RVs", status: "live" }],
       ["existing-2019-forest-river-grey-wolf-limited", "existing-stageline-sl75", "existing-stageline-sl75", "bogus-id"]),
-    { "Classic Cars": 13, "RVs": 1, "Mobile Stages": 3, All: 17 });
+    { "Classic Cars": 14, "RVs": 1, "Mobile Stages": 3, All: 18 });
   // Hiding everything floors at zero, never negative.
   const all = core.EXISTING_LISTINGS.map((l) => l.id);
   assert.deepEqual(core.countsWith([], all),
