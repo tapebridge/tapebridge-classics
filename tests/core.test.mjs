@@ -113,14 +113,14 @@ check("hide allowlist accepts only existing listing IDs", () => {
 
 check("countsWith subtracts hidden existing listings per category", () => {
   assert.deepEqual(core.countsWith([], []),
-    { "Classic Cars": 5, "RVs": 2, "Mobile Stages": 4, "Auction": 3, All: 14 });
+    { "Classic Cars": 5, "RVs": 3, "Mobile Stages": 4, "Auction": 3, All: 15 });
   assert.deepEqual(core.countsWith([], ["existing-1976-ford-f-100"]),
-    { "Classic Cars": 5, "RVs": 2, "Mobile Stages": 4, "Auction": 3, All: 14 });
+    { "Classic Cars": 5, "RVs": 3, "Mobile Stages": 4, "Auction": 3, All: 15 });
   assert.deepEqual(
     core.countsWith(
       [{ category: "RVs", status: "live" }],
       ["existing-2019-forest-river-grey-wolf-limited", "existing-stageline-sl75", "existing-stageline-sl75", "bogus-id"]),
-    { "Classic Cars": 5, "RVs": 2, "Mobile Stages": 3, "Auction": 3, All: 13 });
+    { "Classic Cars": 5, "RVs": 3, "Mobile Stages": 3, "Auction": 3, All: 14 });
   // Hiding everything floors at zero, never negative.
   const all = core.EXISTING_LISTINGS.map((l) => l.id);
   assert.deepEqual(core.countsWith([], all),
