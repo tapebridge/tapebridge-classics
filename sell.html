@@ -53,9 +53,9 @@ footer a{color:var(--accent2);font-weight:700}
 <div class="wrap">
 <section class="hero"><div class="eyebrow">Sell with us</div>
 <h1>List it with <span class="red">Tape Bridge Classics</span></h1>
-<p class="sub">Have a classic car or truck, a used RV or travel trailer, or a mobile stage to sell? List it with our affordable online consignment. We put it in front of buyers and handle the sale through Tape Bridge Classics — most vehicles sell within 48 hours. All titles and proof of ownership are verified before listing.</p>
+<p class="sub">Have a classic car or truck, a used RV or travel trailer, or a mobile stage to sell? List it with our affordable online consignment. We put it in front of buyers and handle the sale through Tape Bridge Classics — most vehicles sell within 48 hours. All titles and proof of ownership are verified before listing. Texas vehicles only — you must be in Texas to sell or list with us, but buyers can buy from any state.</p>
 <p class="free">💵 All prices are cash only — no financing</p>
-<p class="free">🤝 Seller paid the same day of delivery</p></section>
+<p class="free">🤝 Seller paid the same day of delivery</p><p class="free">📍 Texas vehicles only — you must be in Texas to sell or list with us</p></section>
 
 <section class="grid">
 <div class="card"><div class="ic">📝</div><h2>1. Submit your unit</h2><p>Send the form below with your contact info, the year/make/model, asking price, location, and real photos. Every submission is reviewed by Tape Bridge Classics before anything goes live — nothing is posted automatically. All titles and proof of ownership are verified before listing, so have your title ready.</p></div>
@@ -66,6 +66,7 @@ footer a{color:var(--accent2);font-weight:700}
 
 <section class="contact" id="submit">
 <h2>Submit your vehicle, RV, or stage</h2>
+<p><strong>Texas sellers only:</strong> we list Texas vehicles only, so you and your vehicle, RV, or stage must be in Texas to sell with us. Buyers can buy from any state.</p>
 <p>Tell us what you have. We review every submission and contact you before anything is listed. Prefer email? Send the same details and photos to <a href="mailto:contact@tapebridgeclassics.com?subject=Consignment%20listing%20submission" style="color:var(--accent2);font-weight:700">contact@tapebridgeclassics.com</a> or call <a href="tel:+13469393015" style="color:var(--accent2);font-weight:700">(346) 939-3015</a>.</p>
 <form id="sellForm" enctype="multipart/form-data">
 <label>Your name<input required name="name" autocomplete="name"></label>
@@ -76,14 +77,14 @@ footer a{color:var(--accent2);font-weight:700}
 <label>Year<input required name="year" inputmode="numeric" placeholder="e.g. 1967"></label>
 <label>Make &amp; model<input required name="make_model" placeholder="e.g. Chevrolet Chevelle SS"></label>
 <label>Asking price ($)<input required name="asking_price" type="number" min="1" step="1" inputmode="numeric"></label>
-<label>Location (city, state)<input required name="location" placeholder="e.g. Houston, Texas"></label>
+<label>Location in Texas (city)<input required name="location" placeholder="e.g. Houston, Texas"><span class="note">Texas only — sellers and units outside Texas are not eligible to list.</span></label>
 <label>VIN / serial number (if known)<input name="vin"></label>
 <label>Title status
 <select name="title_status"><option value="">Choose one</option><option>Clean title in my name</option><option>Title in hand</option><option>Bill of sale only</option><option>Other / not sure</option></select></label>
 <label class="full">Description &amp; condition<textarea name="description" placeholder="Engine, transmission, miles/hours, condition, what works, what needs attention, history — anything a buyer should know."></textarea></label>
 <label class="full">Photos of the actual unit<input name="photos" type="file" accept="image/*" multiple>
 <span class="note">Real photos only, please — front, sides, rear, interior, and engine if you have them. If photos are too large to send here, submit the form and email them to contact@tapebridgeclassics.com.</span></label>
-<label class="full check"><input required type="checkbox" name="consent" value="yes"><span>I understand this is a consignment submission for review, not a live listing. Nothing is posted until Tape Bridge Classics approves it and we confirm the consignment terms in writing. I confirm the photos are of the actual unit and I have the right to sell it.</span></label>
+<label class="full check"><input required type="checkbox" name="consent" value="yes"><span>I understand this is a consignment submission for review, not a live listing. Nothing is posted until Tape Bridge Classics approves it and we confirm the consignment terms in writing. I confirm I am in Texas, the unit is in Texas, the photos are of the actual unit, and I have the right to sell it.</span></label>
 <p id="status" role="status" aria-live="polite"></p>
 <button type="submit" id="submitBtn">Submit for review</button>
 </form>
