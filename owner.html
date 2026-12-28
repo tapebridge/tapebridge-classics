@@ -57,6 +57,7 @@ section{scroll-margin-top:16px}
   <button type="button" class="tab on" data-tab="Vehicles">Vehicles</button>
   <button type="button" class="tab" data-tab="RVs">RVs</button>
   <button type="button" class="tab" data-tab="Stages">Stages</button>
+  <button type="button" class="tab" data-tab="Auction">Auction</button>
 </div>
 
 <label for="title" id="titleLabel">Vehicle</label>
@@ -79,7 +80,7 @@ section{scroll-margin-top:16px}
 
 <section class="mine" id="manage">
 <h2>Manage listings — delete or remove</h2>
-<p class="sub">Every listing on the site is here, grouped by Vehicles, RVs, and Stages. <b>Delete</b> permanently deletes a listing you posted from this page. <b>Remove from site</b> takes an existing listing off the public site — you can <b>Restore</b> it here anytime.</p>
+<p class="sub">Every listing on the site is here, grouped by Vehicles, RVs, Stages, and Auction. <b>Delete</b> permanently deletes a listing you posted from this page. <b>Remove from site</b> takes an existing listing off the public site — you can <b>Restore</b> it here anytime.</p>
 <div class="msg" id="manageMsg" role="status"></div>
 <div id="mineList"><p class="sub">Loading…</p></div>
 </section>
@@ -308,7 +309,7 @@ section{scroll-margin-top:16px}
   }
 
   function renderManage(rows, hiddenIds, soldIds) {
-    var html = ["Vehicles", "RVs", "Stages"].map(function (tabName) {
+    var html = ["Vehicles", "RVs", "Stages", "Auction"].map(function (tabName) {
       var category = core.TAB_TO_CATEGORY[tabName];
       var dyn = rows.filter(function (r) { return r.category === category; });
       var existing = core.EXISTING_LISTINGS.filter(function (l) { return l.category === category; });
@@ -372,7 +373,7 @@ section{scroll-margin-top:16px}
       $("mineList").innerHTML = '<p class="sub"><b>Your private key did not come through that tap.</b> Paste your full private link here once and the Delete / Remove buttons will appear — no password typing.</p>' +
         '<input id="pasteLink" placeholder="Paste your private owner link" autocomplete="off" style="margin-bottom:10px">' +
         '<button type="button" class="save" id="useLink" style="margin-bottom:16px">Use my private link</button>' +
-        ["Vehicles", "RVs", "Stages"].map(function (tabName) {
+        ["Vehicles", "RVs", "Stages", "Auction"].map(function (tabName) {
           var category = core.TAB_TO_CATEGORY[tabName];
           return '<div class="group"><h3>' + tabName + "</h3>" +
             core.EXISTING_LISTINGS.filter(function (l) { return l.category === category; })

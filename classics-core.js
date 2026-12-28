@@ -7,17 +7,19 @@
   var TAB_TO_CATEGORY = {
     "Vehicles": "Classic Cars",
     "RVs": "RVs",
-    "Stages": "Mobile Stages"
+    "Stages": "Mobile Stages",
+    "Auction": "Auction"
   };
-  var CATEGORIES = ["Classic Cars", "RVs", "Mobile Stages"];
-  var CATEGORY_TO_TAB = { "Classic Cars": "Vehicles", "RVs": "RVs", "Mobile Stages": "Stages" };
+  var CATEGORIES = ["Classic Cars", "RVs", "Mobile Stages", "Auction"];
+  var CATEGORY_TO_TAB = { "Classic Cars": "Vehicles", "RVs": "RVs", "Mobile Stages": "Stages", "Auction": "Auction" };
 
   // Example placeholders are labelled as examples so they cannot be read
   // as a listing already sitting under each tab (DW feedback, Dec 26 2026).
   var TAB_PLACEHOLDERS = {
     "Vehicles": { label: "Vehicle", title: "Example: 1976 Ford F-100", price: "Example: $8,500" },
     "RVs": { label: "RV", title: "Example: 2019 Forest River Grey Wolf", price: "Example: $6,500" },
-    "Stages": { label: "Stage", title: "Example: Stageline SL100", price: "Example: $115,000" }
+    "Stages": { label: "Stage", title: "Example: Stageline SL100", price: "Example: $115,000" },
+    "Auction": { label: "Auction vehicle", title: "Example: 2008 Toyota Tundra", price: "Example: $6,800" }
   };
 
   // The 16 hardcoded listings already on the public site (Dec 26, 2026).
@@ -25,7 +27,8 @@
   // allowlisting, and public counts. IDs are stable — never rename them,
   // or a removed listing could not be restored.
   var EXISTING_LISTINGS = [
-    { id: "existing-2008-toyota-tundra", title: "2008 Toyota Tundra", price: 6400, category: "Classic Cars", image: "img/tundra08-1.jpg" },
+    { id: "existing-2008-toyota-tundra-alpine", title: "2008 Toyota Tundra", price: 6800, category: "Auction", image: "img/tundra08alpine-1.jpg" },
+    { id: "existing-2008-toyota-tundra", title: "2008 Toyota Tundra", price: 6400, category: "Auction", image: "img/tundra08-1.jpg" },
     { id: "existing-1964-ford-galaxie-country-sedan", title: "1964 Ford Galaxie Country Sedan", price: 11000, category: "Classic Cars", image: "img/galaxie64-1.jpg" },
     { id: "existing-1967-chevrolet-chevelle-ss", title: "1967 Chevrolet Chevelle SS", price: 31000, category: "Classic Cars", image: "img/chevelle67-1.jpg" },
     { id: "existing-1967-pontiac-firebird", title: "1967 Pontiac Firebird", price: 26500, category: "Classic Cars", image: "img/firebird67-1.jpg" },
@@ -51,12 +54,12 @@
     { id: "existing-stageline-sl260", title: "Stageline SL260", price: 160000, category: "Mobile Stages", image: "img/sl260.webp" },
     { id: "existing-stageline-sl320", title: "Stageline SL320", price: 290000, category: "Mobile Stages", image: "img/sl320.jpg" }
   ];
-  var BASE_COUNTS = { "Classic Cars": 0, "RVs": 0, "Mobile Stages": 0 };
+  var BASE_COUNTS = { "Classic Cars": 0, "RVs": 0, "Mobile Stages": 0, "Auction": 0 };
   EXISTING_LISTINGS.forEach(function (l) { BASE_COUNTS[l.category]++; });
   // DW Dec 27 2026: remove all classic cars except Model A (C10 is dynamic).
   // Restorable: listings/photos remain in source; remove IDs here to restore.
   var DEFAULT_HIDDEN_IDS = EXISTING_LISTINGS.filter(function (l) {
-    return l.category === "Classic Cars" && l.id !== "existing-1931-ford-model-a-pickup" && l.id !== "existing-1970-plymouth-road-runner" && l.id !== "existing-1967-pontiac-firebird" && l.id !== "existing-1967-chevrolet-chevelle-ss" && l.id !== "existing-1964-ford-galaxie-country-sedan" && l.id !== "existing-2008-toyota-tundra";
+    return l.category === "Classic Cars" && l.id !== "existing-1931-ford-model-a-pickup" && l.id !== "existing-1970-plymouth-road-runner" && l.id !== "existing-1967-pontiac-firebird" && l.id !== "existing-1967-chevrolet-chevelle-ss" && l.id !== "existing-1964-ford-galaxie-country-sedan" && l.id !== "existing-2008-toyota-tundra" && l.id !== "existing-2008-toyota-tundra-alpine";
   }).map(function (l) { return l.id; });
   var HIDDEN_DYNAMIC_IDS = [
     "6dd6b9b1-9885-486e-9832-94b5b3c4894f",
@@ -175,7 +178,7 @@
   }
 
   function countsWith(dynamicListings, hiddenIds) {
-    var counts = { "Classic Cars": BASE_COUNTS["Classic Cars"], "RVs": BASE_COUNTS["RVs"], "Mobile Stages": BASE_COUNTS["Mobile Stages"] };
+    var counts = { "Classic Cars": BASE_COUNTS["Classic Cars"], "RVs": BASE_COUNTS["RVs"], "Mobile Stages": BASE_COUNTS["Mobile Stages"], "Auction": BASE_COUNTS["Auction"] };
     var seen = {};
     DEFAULT_HIDDEN_IDS.concat(hiddenIds || []).forEach(function (id) {
       if (seen[id]) return;
@@ -188,7 +191,7 @@
       if (l.status && l.status !== "live") return;
       if (counts.hasOwnProperty(l.category)) counts[l.category]++;
     });
-    counts.All = counts["Classic Cars"] + counts["RVs"] + counts["Mobile Stages"];
+    counts.All = counts["Classic Cars"] + counts["RVs"] + counts["Mobile Stages"] + counts["Auction"];
     return counts;
   }
 
