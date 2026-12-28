@@ -25,6 +25,7 @@
   // allowlisting, and public counts. IDs are stable — never rename them,
   // or a removed listing could not be restored.
   var EXISTING_LISTINGS = [
+    { id: "existing-1978-pontiac-firebird", title: "1978 Pontiac Firebird", price: 16500, category: "Classic Cars", image: "img/firebird78-1.jpg" },
     { id: "existing-1991-chevrolet-camaro", title: "1991 Chevrolet Camaro RS", price: 8500, category: "Classic Cars", image: "img/camaro91-1.jpg" },
     { id: "existing-1966-chevrolet-impala-sport-coupe", title: "1966 Chevrolet Impala Sport Coupe", price: 9500, category: "Classic Cars", image: "img/impala66-1.jpg" },
     { id: "existing-1972-dodge-charger", title: "1972 Dodge Charger", price: 15000, category: "Classic Cars", image: "img/charger72-1.jpg" },
@@ -47,6 +48,7 @@
   EXISTING_LISTINGS.forEach(function (l) { BASE_COUNTS[l.category]++; });
 
   var DEPOSIT_LINKS = {
+    "existing-1978-pontiac-firebird": { url: "https://buy.stripe.com/6oU7sN2Cq5hi0iiexB3VC0o", amount: 500 },
     "existing-1991-chevrolet-camaro": { url: "https://buy.stripe.com/4gM9AVel8256fdc7593VC0n", amount: 500 },
     "existing-1966-chevrolet-impala-sport-coupe": { url: "https://buy.stripe.com/6oU6oJ6SG7pq0ii6153VC0m", amount: 500 },
     "existing-1972-dodge-charger": { url: "https://buy.stripe.com/14A9AV1ymfVW9SS7593VC02", amount: 500 },

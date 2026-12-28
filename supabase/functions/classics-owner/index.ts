@@ -27,6 +27,7 @@ const TAB_TO_CATEGORY: Record<string, string> = {
 // Allowlist of the 17 hardcoded listings the owner may remove/restore.
 // Must match EXISTING_LISTINGS in classics-core.js (IDs are stable).
 const EXISTING_LISTINGS: Record<string, string> = {
+  "existing-1978-pontiac-firebird": "Classic Cars",
   "existing-1991-chevrolet-camaro": "Classic Cars",
   "existing-1966-chevrolet-impala-sport-coupe": "Classic Cars",
   "existing-1972-dodge-charger": "Classic Cars",
