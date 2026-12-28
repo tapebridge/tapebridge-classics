@@ -64,8 +64,13 @@
   // DW Dec 27 2026: remove all classic cars except Model A (C10 is dynamic).
   // Restorable: listings/photos remain in source; remove IDs here to restore.
   var DEFAULT_HIDDEN_IDS = EXISTING_LISTINGS.filter(function (l) {
-    return l.category === "Classic Cars" && l.id !== "existing-1931-ford-model-a-pickup" && l.id !== "existing-1970-plymouth-road-runner" && l.id !== "existing-1967-pontiac-firebird" && l.id !== "existing-1967-chevrolet-chevelle-ss" && l.id !== "existing-1964-ford-galaxie-country-sedan" && l.id !== "existing-2008-toyota-tundra" && l.id !== "existing-2008-toyota-tundra-alpine";
-  }).map(function (l) { return l.id; });
+    return l.category === "Classic Cars" && l.id !== "existing-1931-ford-model-a-pickup" && l.id !== "existing-1970-plymouth-road-runner" && l.id !== "existing-1967-pontiac-firebird" && l.id !== "existing-1967-chevrolet-chevelle-ss" && l.id !== "existing-1964-ford-galaxie-country-sedan";
+  }).map(function (l) { return l.id; }).concat([
+    // DW Dec 28 2026: remove both green Tundras (Mumford + Alpine) from
+    // Auction; white Navasota Tundra stays. Restorable: remove IDs here.
+    "existing-2008-toyota-tundra",
+    "existing-2008-toyota-tundra-alpine"
+  ]);
   var HIDDEN_DYNAMIC_IDS = [
     "6dd6b9b1-9885-486e-9832-94b5b3c4894f",
     "ba45d3e6-3da7-405a-adb4-23e1c8e68fe1",
