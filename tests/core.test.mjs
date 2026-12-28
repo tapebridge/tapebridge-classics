@@ -88,11 +88,11 @@ check("placeholders are labelled examples with per-tab prices", () => {
   }
 });
 
-check("existing listings metadata is the 28 hardcoded listings", () => {
-  assert.equal(core.EXISTING_LISTINGS.length, 28);
-  assert.deepEqual(core.BASE_COUNTS, { "Classic Cars": 19, "RVs": 2, "Mobile Stages": 4, "Auction": 3 });
+check("existing listings metadata is the 29 hardcoded listings", () => {
+  assert.equal(core.EXISTING_LISTINGS.length, 29);
+  assert.deepEqual(core.BASE_COUNTS, { "Classic Cars": 19, "RVs": 3, "Mobile Stages": 4, "Auction": 3 });
   const ids = core.EXISTING_LISTINGS.map((l) => l.id);
-  assert.equal(new Set(ids).size, 28);
+  assert.equal(new Set(ids).size, 29);
   for (const l of core.EXISTING_LISTINGS) {
     assert.ok(l.id.startsWith("existing-"), l.id);
     assert.ok(core.CATEGORIES.includes(l.category), l.id);
