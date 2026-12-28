@@ -27,6 +27,7 @@
   // allowlisting, and public counts. IDs are stable — never rename them,
   // or a removed listing could not be restored.
   var EXISTING_LISTINGS = [
+    { id: "existing-2008-toyota-tundra-navasota", title: "2008 Toyota Tundra", price: 7500, category: "Auction", image: "img/tundra08navasota-1.jpg" },
     { id: "existing-2008-toyota-tundra-alpine", title: "2008 Toyota Tundra", price: 6800, category: "Auction", image: "img/tundra08alpine-1.jpg" },
     { id: "existing-2008-toyota-tundra", title: "2008 Toyota Tundra", price: 6400, category: "Auction", image: "img/tundra08-1.jpg" },
     { id: "existing-1964-ford-galaxie-country-sedan", title: "1964 Ford Galaxie Country Sedan", price: 11000, category: "Classic Cars", image: "img/galaxie64-1.jpg" },
