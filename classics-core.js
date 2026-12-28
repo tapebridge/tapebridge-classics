@@ -25,6 +25,7 @@
   // allowlisting, and public counts. IDs are stable — never rename them,
   // or a removed listing could not be restored.
   var EXISTING_LISTINGS = [
+    { id: "existing-1964-ford-galaxie-country-sedan", title: "1964 Ford Galaxie Country Sedan", price: 11000, category: "Classic Cars", image: "img/galaxie64-1.jpg" },
     { id: "existing-1967-chevrolet-chevelle-ss", title: "1967 Chevrolet Chevelle SS", price: 31000, category: "Classic Cars", image: "img/chevelle67-1.jpg" },
     { id: "existing-1967-pontiac-firebird", title: "1967 Pontiac Firebird", price: 26500, category: "Classic Cars", image: "img/firebird67-1.jpg" },
     { id: "existing-1970-plymouth-road-runner", title: "1970 Plymouth Road Runner", price: 23500, category: "Classic Cars", image: "img/roadrunner70-1.jpg" },
@@ -54,7 +55,7 @@
   // DW Dec 27 2026: remove all classic cars except Model A (C10 is dynamic).
   // Restorable: listings/photos remain in source; remove IDs here to restore.
   var DEFAULT_HIDDEN_IDS = EXISTING_LISTINGS.filter(function (l) {
-    return l.category === "Classic Cars" && l.id !== "existing-1931-ford-model-a-pickup" && l.id !== "existing-1970-plymouth-road-runner" && l.id !== "existing-1967-pontiac-firebird" && l.id !== "existing-1967-chevrolet-chevelle-ss";
+    return l.category === "Classic Cars" && l.id !== "existing-1931-ford-model-a-pickup" && l.id !== "existing-1970-plymouth-road-runner" && l.id !== "existing-1967-pontiac-firebird" && l.id !== "existing-1967-chevrolet-chevelle-ss" && l.id !== "existing-1964-ford-galaxie-country-sedan";
   }).map(function (l) { return l.id; });
   var HIDDEN_DYNAMIC_IDS = [
     "6dd6b9b1-9885-486e-9832-94b5b3c4894f",
