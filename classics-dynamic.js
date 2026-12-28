@@ -6,7 +6,7 @@
   "use strict";
   var core = window.ClassicsCore;
   window.__dynListings = [];
-  window.__hiddenExistingIds = [];
+  window.__hiddenExistingIds = core.DEFAULT_HIDDEN_IDS.slice();
   window.__soldExistingIds = [];
 
   function isMock() {
@@ -29,6 +29,7 @@
   // Called from index.html render().
   window.__dynCards = function (filter) {
     return window.__dynListings
+      .filter(function (l) { return core.HIDDEN_DYNAMIC_IDS.indexOf(l.id) === -1; })
       .filter(function (l) { return (filter === "All" || l.category === filter); })
       .map(core.cardHtml).join("");
   };
@@ -52,8 +53,8 @@
   function loadMock() {
     try { window.__dynListings = JSON.parse(localStorage.getItem("classics_mock_listings") || "[]"); }
     catch (e) { window.__dynListings = []; }
-    try { window.__hiddenExistingIds = JSON.parse(localStorage.getItem("classics_mock_hidden") || "[]"); }
-    catch (e) { window.__hiddenExistingIds = [];
+    try { window.__hiddenExistingIds = core.DEFAULT_HIDDEN_IDS.concat(JSON.parse(localStorage.getItem("classics_mock_hidden") || "[]")); }
+    catch (e) { window.__hiddenExistingIds = core.DEFAULT_HIDDEN_IDS.slice();
   window.__soldExistingIds = []; }
     refresh();
   }
@@ -79,13 +80,13 @@
       var listings = results[0], hidden = results[1], sold = results[2];
       window.__dynListings = listings.status === "fulfilled" && Array.isArray(listings.value) ? listings.value : [];
       window.__hiddenExistingIds = hidden.status === "fulfilled" && Array.isArray(hidden.value)
-        ? hidden.value.map(function (r) { return r.listing_id; }).filter(function (id) { return core.isExistingListingId(id); })
-        : [];
+        ? core.DEFAULT_HIDDEN_IDS.concat(hidden.value.map(function (r) { return r.listing_id; }).filter(function (id) { return core.isExistingListingId(id); }))
+        : core.DEFAULT_HIDDEN_IDS.slice();
       window.__soldExistingIds = sold && sold.status === "fulfilled" && Array.isArray(sold.value)
         ? sold.value.map(function (r) { return r.listing_id; }).filter(function (id) { return core.isExistingListingId(id); })
         : [];
       refresh();
-    }).catch(function () { window.__dynListings = []; window.__hiddenExistingIds = [];
+    }).catch(function () { window.__dynListings = []; window.__hiddenExistingIds = core.DEFAULT_HIDDEN_IDS.slice();
   window.__soldExistingIds = []; applyCounts(); });
   }
 

@@ -41,10 +41,8 @@ check("cardHtml matches existing card structure", () => {
   assert.ok(html.includes("🚚 Delivery available — free within 50 miles"));
   assert.ok(html.includes('href="payment.html"'));
   assert.ok(html.includes("Payment options →"));
-  assert.ok(html.includes(">Reserve</a>"));
-  assert.ok(!html.includes("Reserve with $"));
-  assert.ok(html.includes("Full price must be paid before vehicle delivered and title transferred"));
-  assert.ok(html.includes("seller/owner is not paid until the vehicle is delivered"));
+  assert.ok(html.includes("Make Offer"));
+  assert.ok(!/deposit|reserve/i.test(html));
 });
 
 check("single-photo card uses Tap to view badge and no thumbnail strip", () => {
@@ -70,7 +68,7 @@ check("countsWith adds dynamic live listings per category, ignores sold", () => 
     { category: "Mobile Stages", status: "live" },
     { category: "RVs", status: "sold" },
   ]);
-  assert.deepEqual(c, { "Classic Cars": 16, "RVs": 1, "Mobile Stages": 5, All: 22 });
+  assert.deepEqual(c, { "Classic Cars": 2, "RVs": 1, "Mobile Stages": 5, All: 8 });
 });
 
 check("formatPrice", () => {
@@ -115,14 +113,14 @@ check("hide allowlist accepts only existing listing IDs", () => {
 
 check("countsWith subtracts hidden existing listings per category", () => {
   assert.deepEqual(core.countsWith([], []),
-    { "Classic Cars": 15, "RVs": 1, "Mobile Stages": 4, All: 20 });
+    { "Classic Cars": 1, "RVs": 1, "Mobile Stages": 4, All: 6 });
   assert.deepEqual(core.countsWith([], ["existing-1976-ford-f-100"]),
-    { "Classic Cars": 14, "RVs": 1, "Mobile Stages": 4, All: 19 });
+    { "Classic Cars": 1, "RVs": 1, "Mobile Stages": 4, All: 6 });
   assert.deepEqual(
     core.countsWith(
       [{ category: "RVs", status: "live" }],
       ["existing-2019-forest-river-grey-wolf-limited", "existing-stageline-sl75", "existing-stageline-sl75", "bogus-id"]),
-    { "Classic Cars": 15, "RVs": 1, "Mobile Stages": 3, All: 19 });
+    { "Classic Cars": 1, "RVs": 1, "Mobile Stages": 3, All: 5 });
   // Hiding everything floors at zero, never negative.
   const all = core.EXISTING_LISTINGS.map((l) => l.id);
   assert.deepEqual(core.countsWith([], all),
