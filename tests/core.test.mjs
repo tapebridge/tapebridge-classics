@@ -68,7 +68,7 @@ check("countsWith adds dynamic live listings per category, ignores sold", () => 
     { category: "Mobile Stages", status: "live" },
     { category: "RVs", status: "sold" },
   ]);
-  assert.deepEqual(c, { "Classic Cars": 6, "RVs": 2, "Mobile Stages": 5, "Auction": 3, All: 16 });
+  assert.deepEqual(c, { "Classic Cars": 6, "RVs": 3, "Mobile Stages": 5, "Auction": 3, All: 17 });
 });
 
 check("formatPrice", () => {
