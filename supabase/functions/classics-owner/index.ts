@@ -28,6 +28,7 @@ const TAB_TO_CATEGORY: Record<string, string> = {
 // Allowlist of the 22 hardcoded listings the owner may remove/restore.
 // Must match EXISTING_LISTINGS in classics-core.js (IDs are stable).
 const EXISTING_LISTINGS: Record<string, string> = {
+  "existing-2025-forest-river-rockwood-signature-8338db": "RVs",
   "existing-2008-toyota-tundra-navasota": "Auction",
   "existing-2008-toyota-tundra-alpine": "Auction",
   "existing-2008-toyota-tundra": "Auction",

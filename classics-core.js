@@ -27,6 +27,7 @@
   // allowlisting, and public counts. IDs are stable — never rename them,
   // or a removed listing could not be restored.
   var EXISTING_LISTINGS = [
+    { id: "existing-2025-forest-river-rockwood-signature-8338db", title: "2025 Forest River Rockwood Signature 8338DB", price: 5500, category: "RVs", image: "img/rockwood25-1.jpg" },
     { id: "existing-2008-toyota-tundra-navasota", title: "2008 Toyota Tundra", price: 7500, category: "Auction", image: "img/tundra08navasota-1.jpg" },
     { id: "existing-2008-toyota-tundra-alpine", title: "2008 Toyota Tundra", price: 6800, category: "Auction", image: "img/tundra08alpine-1.jpg" },
     { id: "existing-2008-toyota-tundra", title: "2008 Toyota Tundra", price: 6400, category: "Auction", image: "img/tundra08-1.jpg" },
