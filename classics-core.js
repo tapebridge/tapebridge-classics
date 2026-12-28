@@ -27,6 +27,7 @@
   // allowlisting, and public counts. IDs are stable — never rename them,
   // or a removed listing could not be restored.
   var EXISTING_LISTINGS = [
+    { id: "existing-stageline-sl225", title: "Stageline SL225", price: 92800, category: "Mobile Stages", image: "img/sl225-1.jpg" },
     { id: "existing-2024-forest-river-solera-22nc", title: "2024 Forest River Solera 22NC", price: 14000, category: "RVs", image: "img/solera24-1.jpg" },
     { id: "existing-2018-rockwood-signature-ultra-lite-8311ws", title: "2018 Rockwood Signature Ultra Lite 8311WS", price: 4300, category: "RVs", image: "img/rockwood18-1.jpg" },
     { id: "existing-2018-flagstaff-v-lite-m-27vrl", title: "2018 Flagstaff by Forest River V-Lite M-27VRL", price: 6200, category: "RVs", image: "img/flagstaff18-1.jpg" },
