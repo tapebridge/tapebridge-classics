@@ -212,7 +212,7 @@
     return '<article class="slot" data-listing-id="' + escapeHtml(l.id || "") + '" style="border-style:solid">' +
       '<div class="ph" data-gallery="' + escapeHtml(JSON.stringify(photos)) + '" data-gallery-title="' + title +
       '" style="cursor:pointer"><img src="' + escapeHtml(photos[0]) + '" alt="' + title + '" style="height:208px">' +
-      '<span class="badge">' + badge + "</span>" + (l.status === "sold" ? '<span class="badge" style="left:auto;right:10px;background:#e1062c;color:#fff;font-size:15px">SOLD</span>' : "") + "</div>" + thumbs +
+      '<span class="badge">' + badge + "</span>" + (l.status === "sold" ? '<span class="soldbadge">SOLD</span>' : "") + "</div>" + thumbs +
       '<div class="bd"><div class="cat">' + title + '</div>' +
       '<div class="price">' + formatPrice(l.price) + "</div>" +
       (detailLine ? "<p>" + detailLine + "</p>" : "") +
