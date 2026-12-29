@@ -58,7 +58,7 @@
     { id: "existing-1947-willys-cj-2a", title: "1947 Willys CJ-2A", price: 9800, category: "Classic Cars", image: "img/willys-1.jpg" },
     { id: "existing-2019-forest-river-grey-wolf-limited", title: "2019 Forest River Grey Wolf Limited", price: 6500, category: "RVs", image: "img/greywolf-9.jpg" },
     { id: "existing-stageline-sl75", title: "Stageline SL75", price: 65000, category: "Mobile Stages", image: "img/sl75.jpg" },
-    { id: "existing-stageline-sl100", title: "Stageline SL100", price: 50000, category: "Mobile Stages", image: "img/sl100.jpg" },
+    { id: "existing-stageline-sl100", title: "Stageline SL100", price: 50000, category: "Mobile Stages", image: "img/sl100-generic-005.jpg" },
     { id: "existing-stageline-sl260", title: "Stageline SL260", price: 160000, category: "Mobile Stages", image: "img/sl260.webp" },
     { id: "existing-stageline-sl320", title: "Stageline SL320", price: 290000, category: "Mobile Stages", image: "img/sl320.jpg" }
   ];
