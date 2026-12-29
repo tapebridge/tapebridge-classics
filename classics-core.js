@@ -113,7 +113,7 @@
   function depositButtonHtml(l) {
     var d = depositFor(l); if (!d) return '<p style="font-weight:700;color:var(--accent2)">SOLD — call (346) 939-3015 about similar units</p>';
     return '<p style="margin:14px 0 6px"><a href="' + d.url + '" target="_blank" rel="noopener" style="display:block;text-align:center;background:var(--accent);color:#fff;border-radius:999px;padding:13px 18px;font-weight:800;text-decoration:none">Reserve</a></p>' +
-      '<p style="font-size:13px;line-height:1.45;color:var(--dim)">Deposit reserves this unit and is applied to the purchase price. Tape Bridge Classics holds the buyer\'s money; the seller/owner is paid the same day the vehicle is delivered. Full price must be paid before vehicle delivered and title transferred. Balance by ACH, wire, or cash in person.</p>';
+      '<p style="font-size:13px;line-height:1.45;color:var(--dim)">Deposit reserves this unit and is applied to the purchase price. Tape Bridge Classics holds the buyer\'s money in escrow until delivery; the seller/owner is paid the same day of delivery. Full price must be paid before vehicle delivered and title transferred. Balance by ACH, wire, or cash in person.</p>';
   }
   function offerButtonHtml(l) {
     if (!l || l.status === "sold") return "";
