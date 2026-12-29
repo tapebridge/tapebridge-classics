@@ -185,6 +185,10 @@
     "1926 t bucket": "Open-wheel 1926 T Bucket hot rod in Alpine, Texas. Light, loud, and built for cruising — tap the photo for a closer look, then use Payment options to make it yours. Mechanically operational and verified with no problems.",
     "1976 chevrolet c10": "Restored in 2019, this 1976 Chevrolet C10 pickup in Sealy, Texas shows just 87,000 original miles. The square-body Chevy everybody wants, with four photos in the gallery showing the truck from every side. Mechanically operational and verified with no problems."
   };
+  var INSPECTED_WORDING = "Posted vehicles have been inspected by Tape Bridge Classics.";
+  function cleanInspectionWording(s) {
+    return String(s == null ? "" : s).replace(/inspection\s+welcome\.?/gi, INSPECTED_WORDING);
+  }
   function cardHtml(l) {
     var photos = (l.photos || []).map(safePhotoUrl).filter(Boolean);
     if (!photos.length) return "";
@@ -200,7 +204,7 @@
             '" style="width:100%;height:52px;object-fit:cover;border-radius:8px">';
         }).join("") + "</div>";
     }
-    var detailLine = [l.location, l.detail].filter(function (x) { return x && String(x).trim(); })
+    var detailLine = [l.location, cleanInspectionWording(l.detail)].filter(function (x) { return x && String(x).trim(); })
       .map(escapeHtml).join(" · ");
     return '<article class="slot" data-listing-id="' + escapeHtml(l.id || "") + '" style="border-style:solid">' +
       '<div class="ph" data-gallery="' + escapeHtml(JSON.stringify(photos)) + '" data-gallery-title="' + title +
@@ -210,6 +214,7 @@
       '<div class="price">' + formatPrice(l.price) + "</div>" +
       (detailLine ? "<p>" + detailLine + "</p>" : "") +
       (LISTING_DESCRIPTIONS[String(l.title || "").trim().toLowerCase()] && !l.detail ? "<p>" + escapeHtml(LISTING_DESCRIPTIONS[String(l.title || "").trim().toLowerCase()]) + "</p>" : "") +
+      (detailLine.indexOf(INSPECTED_WORDING) === -1 ? "<p>" + INSPECTED_WORDING + "</p>" : "") +
       '<div class="free">🚚 Delivery available — free within 50 miles</div>' +
       depositButtonHtml(l) + offerButtonHtml(l) +
       '<p><a href="payment.html" style="color:var(--accent2);font-weight:700">Payment options →</a></p>' +
@@ -250,7 +255,8 @@
     isExistingListingId: isExistingListingId,
     MAX_PHOTOS: MAX_PHOTOS, MAX_PHOTO_BYTES: MAX_PHOTO_BYTES, ALLOWED_PHOTO_TYPES: ALLOWED_PHOTO_TYPES,
     escapeHtml: escapeHtml, formatPrice: formatPrice, safePhotoUrl: safePhotoUrl,
-    validateListing: validateListing, cardHtml: cardHtml, depositFor: depositFor, depositButtonHtml: depositButtonHtml, offerButtonHtml: offerButtonHtml, DEPOSIT_LINKS: DEPOSIT_LINKS, countsWith: countsWith, extractOwnerToken: extractOwnerToken
+    validateListing: validateListing, cardHtml: cardHtml, depositFor: depositFor, depositButtonHtml: depositButtonHtml, offerButtonHtml: offerButtonHtml, DEPOSIT_LINKS: DEPOSIT_LINKS, countsWith: countsWith, extractOwnerToken: extractOwnerToken,
+    INSPECTED_WORDING: INSPECTED_WORDING, cleanInspectionWording: cleanInspectionWording
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.ClassicsCore = api;
