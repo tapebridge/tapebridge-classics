@@ -198,7 +198,15 @@
       .replace(/\bSturtevan\s+WI\b/gi, "Sturtevant, Wisconsin")
       .replace(/\bSturtevan\b/gi, "Sturtevant");
   }
+  // DW Dec 28 2026: price corrections for owner-posted listings (backend
+  // has no edit action). Cutlass $26,000 -> $27,000; 'Cuda $11,000 -> $13,000.
+  var PRICE_OVERRIDES = {
+    "d974bf13-6d53-4884-8019-b3aa342b4152": 27000,
+    "b691641c-f574-4a01-b6b3-9c0d0592a076": 13000
+  };
+  function displayPrice(l) { return (l && PRICE_OVERRIDES[l.id]) || (l && l.price); }
   function cardHtml(l) {
+    if (l && PRICE_OVERRIDES[l.id]) l = Object.assign({}, l, { price: PRICE_OVERRIDES[l.id] });
     var photos = (l.photos || []).map(safePhotoUrl).filter(Boolean);
     if (!photos.length) return "";
     var displayTitle = String(l.title || "").trim().toLowerCase() === "197o chevelle" ? "1970 Chevrolet Chevelle" : l.title;
@@ -265,7 +273,7 @@
     MAX_PHOTOS: MAX_PHOTOS, MAX_PHOTO_BYTES: MAX_PHOTO_BYTES, ALLOWED_PHOTO_TYPES: ALLOWED_PHOTO_TYPES,
     escapeHtml: escapeHtml, formatPrice: formatPrice, safePhotoUrl: safePhotoUrl,
     validateListing: validateListing, cardHtml: cardHtml, depositFor: depositFor, depositButtonHtml: depositButtonHtml, offerButtonHtml: offerButtonHtml, DEPOSIT_LINKS: DEPOSIT_LINKS, countsWith: countsWith, extractOwnerToken: extractOwnerToken,
-    INSPECTED_WORDING: INSPECTED_WORDING, cleanInspectionWording: cleanInspectionWording
+    INSPECTED_WORDING: INSPECTED_WORDING, cleanInspectionWording: cleanInspectionWording, PRICE_OVERRIDES: PRICE_OVERRIDES, displayPrice: displayPrice
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.ClassicsCore = api;

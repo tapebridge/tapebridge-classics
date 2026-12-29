@@ -281,7 +281,7 @@ section{scroll-margin-top:16px}
     var img = (r.photos || []).map(core.safePhotoUrl).filter(Boolean)[0] || "";
     return '<div class="row">' + (img ? '<img src="' + core.escapeHtml(img) + '" alt="">' : "") +
       '<div><div class="t">' + core.escapeHtml(String(r.title || "").trim().toLowerCase() === "197o chevelle" ? "1970 Chevrolet Chevelle" : r.title) + '</div>' +
-      '<div class="p">' + core.formatPrice(r.price) + '</div>' +
+      '<div class="p">' + core.formatPrice(core.displayPrice(r)) + '</div>' +
       '<div class="s">Posted by you · ' + (r.status === "sold" ? "Sold" : "Live on site") + "</div></div>" +
       '<div class="acts">' +
       (r.status !== "sold" ? '<button data-sold="' + core.escapeHtml(r.id) + '">Mark sold</button>' : "") +
