@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#04122e">
 <title>How Buying Works — TB Mobile Stages</title>
 <meta name="description" content="How buying a used mobile stage from TB Mobile Stages works: contact, deposit, payment, title transfer, and delivery — free within 50 miles, quoted beyond that.">
 <meta property="og:type" content="website">
@@ -20,10 +20,10 @@
 <meta name="twitter:image:alt" content="Used mobile stage trailer">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0a0a0c;--surface:#141418;--text:#f4f1ea;--dim:#9a9aa3;--border:#2a2a33;--accent:#e1062c;--accent2:#f5a623}
+:root{--bg:#030b1e;--surface:#071733;--text:#ffffff;--dim:#a9c3e8;--border:#1e3a66;--accent:#1d7bff;--accent2:#38d6ff}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Barlow,system-ui,sans-serif}
 a{color:inherit;text-decoration:none}.wrap{max-width:1152px;margin:auto;padding:0 16px}
-header{position:sticky;top:0;z-index:30;background:rgba(10,10,12,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+header{position:sticky;top:0;z-index:30;background:rgba(3,16,42,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
 .head{display:flex;align-items:center;padding:12px 16px;max-width:1152px;margin:auto}
 .logo{font-family:"Barlow Condensed";font-size:20px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}.logo span{color:var(--accent)}
 nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}nav a{font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--dim);padding:6px 12px;border-radius:999px}
@@ -33,7 +33,7 @@ nav a:hover{color:#fff}
 .hero{padding:72px 0 40px}.eyebrow{font-family:"Barlow Condensed";font-size:18px;font-weight:600;text-transform:uppercase;letter-spacing:.3em;color:var(--accent2)}
 h1{font-family:"Barlow Condensed";font-size:64px;font-weight:700;text-transform:uppercase;line-height:.95;margin:8px 0}
 @media(max-width:640px){h1{font-size:48px}.hero{padding-top:48px}}
-h1 .red{color:var(--accent)}.sub{color:#e8e4da;font-size:18px;max-width:720px;line-height:1.55}
+h1 .red{color:var(--accent)}.sub{color:#dbeafe;font-size:18px;max-width:720px;line-height:1.55}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;padding:24px 0 48px}
 .card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:28px}
 .card .step{font-family:"Barlow Condensed";font-size:18px;font-weight:700;text-transform:uppercase;letter-spacing:.2em;color:var(--accent2)}
@@ -52,13 +52,50 @@ footer a{color:var(--accent2);font-weight:700}
 body{line-height:1.5;-webkit-font-smoothing:antialiased}
 nav a{transition:color .2s,background .2s}nav a:hover{color:#fff;background:rgba(255,255,255,.07)}
 .card,.contact{box-shadow:0 18px 45px rgba(0,0,0,.28)}
-.card{transition:transform .2s,border-color .2s}.card:hover{transform:translateY(-3px);border-color:#3d3d49}
+.card{transition:transform .2s,border-color .2s}.card:hover{transform:translateY(-3px);border-color:#2f6fd6}
 footer{padding-bottom:40px;line-height:1.65}
 .footgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px}
 .footgrid h3{font-family:"Barlow Condensed";font-size:19px;text-transform:uppercase;letter-spacing:.12em;color:var(--text);margin:0 0 10px}
 .footgrid p{margin:8px 0}.footgrid ul{list-style:none;margin:0;padding:0}.footgrid li{margin:6px 0}
 .footbase{border-top:1px solid var(--border);margin-top:28px;padding-top:16px;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
 @media(max-width:760px){.footgrid{grid-template-columns:1fr;gap:18px}}
+
+/* TB Mobile Stages — blue/white futuristic redesign */
+:root{--bg:#030b1e;--surface:#071733;--surface2:#0a2148;--text:#ffffff;--dim:#a9c3e8;--border:#1e3a66;--accent:#1d7bff;--accent2:#38d6ff}
+body{background:
+ radial-gradient(1100px 520px at 85% -10%,rgba(29,123,255,.34),transparent 60%),
+ radial-gradient(900px 480px at -10% 22%,rgba(56,214,255,.16),transparent 55%),
+ linear-gradient(180deg,#04122e 0%,#030b1e 420px,#02081a 100%);
+ background-attachment:fixed;color:#fff}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+ background:linear-gradient(rgba(96,165,250,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(96,165,250,.055) 1px,transparent 1px);
+ background-size:56px 56px;mask-image:linear-gradient(180deg,#000 0%,transparent 72%)}
+header,main,section,footer,.wrap,.banner{position:relative;z-index:1}
+header{background:rgba(3,16,42,.82)!important;backdrop-filter:blur(14px) saturate(1.4);border-bottom:1px solid rgba(96,165,250,.35);box-shadow:0 10px 34px rgba(0,20,70,.45)}
+.logo{letter-spacing:.09em;color:#fff;text-shadow:0 0 22px rgba(56,214,255,.35)}
+.logo span{background:linear-gradient(92deg,#38d6ff,#1d7bff 70%);-webkit-background-clip:text;background-clip:text;color:transparent}
+nav a{color:#bcd6fb;border:1px solid transparent}
+nav a:hover{color:#fff;background:rgba(29,123,255,.18);border-color:rgba(96,165,250,.45);box-shadow:0 0 16px rgba(29,123,255,.35)}
+.banner{background:linear-gradient(92deg,#0b3d91,#1d7bff 52%,#0ea5e9);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 12px 34px rgba(13,84,214,.4);letter-spacing:.04em}
+.eyebrow{color:#38d6ff;text-shadow:0 0 18px rgba(56,214,255,.55)}
+h1{color:#fff;letter-spacing:.01em;text-shadow:0 6px 34px rgba(10,70,190,.55)}
+h1 .red{background:linear-gradient(92deg,#7dd3fc,#1d7bff 75%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:#dbeafe}
+.card,.contact{background:linear-gradient(165deg,rgba(16,52,110,.72),rgba(6,24,58,.88));border:1px solid rgba(96,165,250,.38);border-radius:20px;box-shadow:0 22px 55px rgba(0,18,66,.5),inset 0 1px 0 rgba(255,255,255,.12);backdrop-filter:blur(10px)}
+.card:hover{border-color:rgba(125,211,252,.8);box-shadow:0 26px 62px rgba(4,52,150,.55),0 0 0 1px rgba(56,214,255,.25),inset 0 1px 0 rgba(255,255,255,.16)}
+.card h2,.contact h2,.contact h3{color:#fff}
+.mailbtn,button[type=submit]{background:linear-gradient(92deg,#1d7bff,#0ea5e9);box-shadow:0 12px 32px rgba(20,110,255,.45),inset 0 1px 0 rgba(255,255,255,.4);transition:transform .18s,box-shadow .18s}
+.mailbtn:hover{transform:translateY(-2px);box-shadow:0 18px 42px rgba(20,110,255,.6),0 0 24px rgba(56,214,255,.4)}
+.free{color:#38d6ff}
+footer{border-top:1px solid rgba(96,165,250,.32);color:#a9c3e8;background:linear-gradient(180deg,transparent,rgba(4,22,56,.75))}
+footer a{color:#7dd3fc}
+.footbase{border-top-color:rgba(96,165,250,.28)}
+:focus-visible{outline:3px solid #38d6ff;outline-offset:3px}
+::selection{background:#1d7bff;color:#fff}
+input,select,textarea{background:rgba(3,16,42,.85)!important;border-color:rgba(96,165,250,.45)!important;color:#fff!important}
+input:focus,select:focus,textarea:focus{border-color:#38d6ff!important;box-shadow:0 0 0 3px rgba(56,214,255,.22);outline:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
 </style></head><body>
 <header><div class="head"><a class="logo" href="index.html">TB <span>Mobile Stages</span></a>
 <nav aria-label="Primary"><a href="index.html#lot">Mobile Stages</a><a href="about.html">About</a><a href="buying.html">How Buying Works</a><a href="payment.html">Payment</a><a href="sell.html">Sell With Us</a><a href="tel:+13469393015" aria-label="Call TB Mobile Stages at (346) 939-3015">(346) 939-3015</a></nav></div></header>
