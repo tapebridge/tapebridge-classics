@@ -77,10 +77,11 @@
   // DW Dec 28 2026: white Navasota Tundra sold. Code-side default until
   // the classics-owner backend allowlist deploy catches up; backend sold
   // rows merge with this list in classics-dynamic.js.
-  // DW Dec 29 2026: all stages sold except SL100 (now $50,000).
+  // DW Dec 29 2026: all stages sold, including SL100 at $50,000.
   var DEFAULT_SOLD_IDS = [
     "existing-2008-toyota-tundra-navasota",
     "existing-stageline-sl75",
+    "existing-stageline-sl100",
     "existing-stageline-sl260",
     "existing-stageline-sl320",
     "existing-stageline-sl225",

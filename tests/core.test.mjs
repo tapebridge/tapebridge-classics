@@ -103,8 +103,7 @@ check("existing listings metadata is the 34 hardcoded listings", () => {
     assert.ok(l.title.length > 0 && l.price > 0 && l.image.startsWith("img/"), l.id);
   }
   assert.equal(core.existingById("existing-stageline-sl100").price, 50000);
-  for (const id of ["existing-stageline-sl75","existing-stageline-sl260","existing-stageline-sl320","existing-stageline-sl225","existing-apex-3224"]) assert.ok(core.DEFAULT_SOLD_IDS.includes(id), id);
-  assert.ok(!core.DEFAULT_SOLD_IDS.includes("existing-stageline-sl100"));
+  for (const id of ["existing-stageline-sl75","existing-stageline-sl100","existing-stageline-sl260","existing-stageline-sl320","existing-stageline-sl225","existing-apex-3224"]) assert.ok(core.DEFAULT_SOLD_IDS.includes(id), id);
   assert.equal(core.existingById("existing-2019-forest-river-grey-wolf-limited").category, "RVs");
 });
 
