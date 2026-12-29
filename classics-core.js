@@ -73,6 +73,12 @@
     "existing-2008-toyota-tundra",
     "existing-2008-toyota-tundra-alpine"
   ]);
+  // DW Dec 28 2026: white Navasota Tundra sold. Code-side default until
+  // the classics-owner backend allowlist deploy catches up; backend sold
+  // rows merge with this list in classics-dynamic.js.
+  var DEFAULT_SOLD_IDS = [
+    "existing-2008-toyota-tundra-navasota"
+  ];
   var HIDDEN_DYNAMIC_IDS = [
     "6dd6b9b1-9885-486e-9832-94b5b3c4894f",
     "ba45d3e6-3da7-405a-adb4-23e1c8e68fe1",
@@ -254,7 +260,7 @@
   var api = {
     TAB_TO_CATEGORY: TAB_TO_CATEGORY, CATEGORY_TO_TAB: CATEGORY_TO_TAB,
     TAB_PLACEHOLDERS: TAB_PLACEHOLDERS, CATEGORIES: CATEGORIES, BASE_COUNTS: BASE_COUNTS,
-    EXISTING_LISTINGS: EXISTING_LISTINGS, DEFAULT_HIDDEN_IDS: DEFAULT_HIDDEN_IDS, HIDDEN_DYNAMIC_IDS: HIDDEN_DYNAMIC_IDS, existingById: existingById,
+    EXISTING_LISTINGS: EXISTING_LISTINGS, DEFAULT_HIDDEN_IDS: DEFAULT_HIDDEN_IDS, DEFAULT_SOLD_IDS: DEFAULT_SOLD_IDS, HIDDEN_DYNAMIC_IDS: HIDDEN_DYNAMIC_IDS, existingById: existingById,
     isExistingListingId: isExistingListingId,
     MAX_PHOTOS: MAX_PHOTOS, MAX_PHOTO_BYTES: MAX_PHOTO_BYTES, ALLOWED_PHOTO_TYPES: ALLOWED_PHOTO_TYPES,
     escapeHtml: escapeHtml, formatPrice: formatPrice, safePhotoUrl: safePhotoUrl,
