@@ -187,7 +187,10 @@
   };
   var INSPECTED_WORDING = "Posted vehicles have been inspected by Tape Bridge Classics.";
   function cleanInspectionWording(s) {
-    return String(s == null ? "" : s).replace(/inspection\s+welcome\.?/gi, INSPECTED_WORDING);
+    return String(s == null ? "" : s)
+      .replace(/inspection\s+welcome\.?/gi, INSPECTED_WORDING)
+      .replace(/\bSturtevan\s+WI\b/gi, "Sturtevant, Wisconsin")
+      .replace(/\bSturtevan\b/gi, "Sturtevant");
   }
   function cardHtml(l) {
     var photos = (l.photos || []).map(safePhotoUrl).filter(Boolean);
