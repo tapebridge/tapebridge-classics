@@ -1,4 +1,4 @@
-// Shared pure logic for Tape Bridge Classics dynamic listings.
+// Shared pure logic for TB Mobile Stages dynamic listings.
 // Used by index.html (public cards), owner.html (validation), and node tests.
 (function (root) {
   "use strict";
@@ -64,12 +64,11 @@
   ];
   var BASE_COUNTS = { "Classic Cars": 0, "RVs": 0, "Mobile Stages": 0, "Auction": 0 };
   EXISTING_LISTINGS.forEach(function (l) { BASE_COUNTS[l.category]++; });
-  // DW Dec 29 2026: hide all cars except the 1976 Chevrolet C10 (dynamic,
-  // a2a40c36) and the 1953 Ford Custom Sedan; remove Auction listings.
-  // Restorable: listings/photos remain in source; relax this filter /
-  // remove IDs from HIDDEN_DYNAMIC_IDS below to restore.
+  // DW Dec 29 2026: TB Mobile Stages is stages only — hide every
+  // non-stage hardcoded listing (cars, RVs, Auction). Restorable:
+  // listings/photos remain in source; relax this filter to restore.
   var DEFAULT_HIDDEN_IDS = EXISTING_LISTINGS.filter(function (l) {
-    return (l.category === "Classic Cars" && l.id !== "existing-1953-ford-custom-sedan") || l.category === "Auction";
+    return l.category !== "Mobile Stages";
   }).map(function (l) { return l.id; });
   // DW Dec 28 2026: white Navasota Tundra sold. Code-side default until
   // the classics-owner backend allowlist deploy catches up; backend sold
@@ -85,12 +84,13 @@
     "existing-apex-3224"
   ];
   var HIDDEN_DYNAMIC_IDS = [
-    // DW Dec 29 2026: hide owner-posted Cutlass + 'Cuda (C10 stays).
+    // DW Dec 29 2026: hide owner-posted cars incl. C10 (stages only).
     "d974bf13-6d53-4884-8019-b3aa342b4152",
     "b691641c-f574-4a01-b6b3-9c0d0592a076",
     "6dd6b9b1-9885-486e-9832-94b5b3c4894f",
     "ba45d3e6-3da7-405a-adb4-23e1c8e68fe1",
-    "f05eee43-4e54-4ca8-a528-7eff42c38c06"
+    "f05eee43-4e54-4ca8-a528-7eff42c38c06",
+    "a2a40c36-4ef4-48a1-ba77-5188d13da13e"
   ];
 
   var DEPOSIT_LINKS = {
@@ -127,7 +127,7 @@
   function depositButtonHtml(l) {
     var d = depositFor(l); if (!d) return '<p style="font-weight:700;color:var(--accent2)">SOLD — call (346) 939-3015 about similar units</p>';
     return '<p style="margin:14px 0 6px"><a href="' + d.url + '" target="_blank" rel="noopener" style="display:block;text-align:center;background:var(--accent);color:#fff;border-radius:999px;padding:13px 18px;font-weight:800;text-decoration:none">Reserve</a></p>' +
-      '<p style="font-size:13px;line-height:1.45;color:var(--dim)">Deposit reserves this unit and is applied to the purchase price. Tape Bridge Classics holds the buyer\'s money in escrow until delivery; the seller/owner is paid the same day of delivery. Full price must be paid before vehicle delivered and title transferred. Balance by ACH, wire, or cash in person.</p>';
+      '<p style="font-size:13px;line-height:1.45;color:var(--dim)">Deposit reserves this unit and is applied to the purchase price. TB Mobile Stages holds the buyer\'s money in escrow until delivery; the seller/owner is paid the same day of delivery. Full price must be paid before the stage is delivered and title transferred. Balance by ACH, wire, or cash in person.</p>';
   }
   function offerButtonHtml(l) {
     if (!l || l.status === "sold") return "";
@@ -199,7 +199,7 @@
     "1926 t bucket": "Open-wheel 1926 T Bucket hot rod in Alpine, Texas. Light, loud, and built for cruising — tap the photo for a closer look, then use Payment options to make it yours. Mechanically operational and verified with no problems.",
     "1976 chevrolet c10": "Restored in 2019, this 1976 Chevrolet C10 pickup in Sealy, Texas shows just 87,000 original miles. The square-body Chevy everybody wants, with four photos in the gallery showing the truck from every side. Mechanically operational and verified with no problems."
   };
-  var INSPECTED_WORDING = "Posted vehicles have been inspected by Tape Bridge Classics.";
+  var INSPECTED_WORDING = "Posted stages have been inspected by TB Mobile Stages.";
   function cleanInspectionWording(s) {
     return String(s == null ? "" : s)
       .replace(/inspection\s+welcome\.?/gi, INSPECTED_WORDING)
@@ -265,7 +265,7 @@
       if (existing && counts[existing.category] > 0) counts[existing.category]--;
     });
     (dynamicListings || []).forEach(function (l) {
-      if (HIDDEN_DYNAMIC_IDS.indexOf(l.id) !== -1 || l.category === "Auction") return;
+      if (HIDDEN_DYNAMIC_IDS.indexOf(l.id) !== -1 || l.category !== "Mobile Stages") return;
       if (l.status && l.status !== "live") return;
       if (counts.hasOwnProperty(l.category)) counts[l.category]++;
     });

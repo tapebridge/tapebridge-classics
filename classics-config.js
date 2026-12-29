@@ -1,4 +1,4 @@
-// Tape Bridge Classics — dynamic listings config.
+// TB Mobile Stages — dynamic listings config.
 // Separate Classics-only Supabase project (not the TapeBridge recruiting
 // backend). The publishable key is public and read-only by design (RLS
 // allows public SELECT of live listings only). The owner token is NEVER

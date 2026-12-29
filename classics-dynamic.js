@@ -29,7 +29,7 @@
   // Called from index.html render().
   window.__dynCards = function (filter) {
     return window.__dynListings
-      .filter(function (l) { return core.HIDDEN_DYNAMIC_IDS.indexOf(l.id) === -1 && l.category !== "Auction"; })
+      .filter(function (l) { return core.HIDDEN_DYNAMIC_IDS.indexOf(l.id) === -1 && l.category === "Mobile Stages"; })
       .filter(function (l) { return (filter === "All" || l.category === filter); })
       .map(core.cardHtml).join("");
   };

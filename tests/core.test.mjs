@@ -45,7 +45,7 @@ check("cardHtml matches existing card structure", () => {
   assert.ok(html.includes(">Reserve</a>"));
   assert.ok(!html.includes("Reserve with $"));
   assert.ok(html.includes("buy.stripe.com"));
-  assert.ok(html.includes("Full price must be paid before vehicle delivered and title transferred"));
+  assert.ok(html.includes("Full price must be paid before the stage is delivered and title transferred"));
   assert.ok(html.includes("holds the buyer's money in escrow until delivery"));
 });
 
@@ -72,7 +72,7 @@ check("countsWith adds dynamic live listings per category, ignores sold", () => 
     { category: "Mobile Stages", status: "live" },
     { category: "RVs", status: "sold" },
   ]);
-  assert.deepEqual(c, { "Classic Cars": 2, "RVs": 5, "Mobile Stages": 7, "Auction": 0, All: 14 });
+  assert.deepEqual(c, { "Classic Cars": 0, "RVs": 0, "Mobile Stages": 7, "Auction": 0, All: 7 });
 });
 
 check("formatPrice", () => {
@@ -119,14 +119,14 @@ check("hide allowlist accepts only existing listing IDs", () => {
 
 check("countsWith subtracts hidden existing listings per category", () => {
   assert.deepEqual(core.countsWith([], []),
-    { "Classic Cars": 1, "RVs": 5, "Mobile Stages": 6, "Auction": 0, All: 12 });
+    { "Classic Cars": 0, "RVs": 0, "Mobile Stages": 6, "Auction": 0, All: 6 });
   assert.deepEqual(core.countsWith([], ["existing-1976-ford-f-100"]),
-    { "Classic Cars": 1, "RVs": 5, "Mobile Stages": 6, "Auction": 0, All: 12 });
+    { "Classic Cars": 0, "RVs": 0, "Mobile Stages": 6, "Auction": 0, All: 6 });
   assert.deepEqual(
     core.countsWith(
       [{ category: "RVs", status: "live" }],
       ["existing-2019-forest-river-grey-wolf-limited", "existing-stageline-sl75", "existing-stageline-sl75", "bogus-id"]),
-    { "Classic Cars": 1, "RVs": 5, "Mobile Stages": 5, "Auction": 0, All: 11 });
+    { "Classic Cars": 0, "RVs": 0, "Mobile Stages": 5, "Auction": 0, All: 5 });
   // Hiding everything floors at zero, never negative.
   const all = core.EXISTING_LISTINGS.map((l) => l.id);
   assert.deepEqual(core.countsWith([], all),
@@ -138,8 +138,8 @@ check("extractOwnerToken accepts query, fragment, and pasted full link", () => {
   const t = "fake-token_1234567890-abcdefghijklmnopqrstuv";
   assert.equal(core.extractOwnerToken("?t=" + t), t);
   assert.equal(core.extractOwnerToken("#t=" + t), t);
-  assert.equal(core.extractOwnerToken("https://tapebridgeclassics.com/owner.html?t=" + t), t);
-  assert.equal(core.extractOwnerToken("https://tapebridgeclassics.com/owner.html"), "");
+  assert.equal(core.extractOwnerToken("https://tbmobilestages.com/owner.html?t=" + t), t);
+  assert.equal(core.extractOwnerToken("https://tbmobilestages.com/owner.html"), "");
 });
 
 console.log(`\n${passed} tests passed`);

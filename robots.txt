@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://tapebridgeclassics.com/sitemap.xml
+Sitemap: https://tbmobilestages.com/sitemap.xml
