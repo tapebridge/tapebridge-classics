@@ -28,6 +28,7 @@ const TAB_TO_CATEGORY: Record<string, string> = {
 // Allowlist of the 22 hardcoded listings the owner may remove/restore.
 // Must match EXISTING_LISTINGS in classics-core.js (IDs are stable).
 const EXISTING_LISTINGS: Record<string, string> = {
+  "existing-1953-ford-custom-sedan": "Classic Cars",
   "existing-apex-3224": "Mobile Stages",
   "existing-stageline-sl225": "Mobile Stages",
   "existing-2024-forest-river-solera-22nc": "RVs",

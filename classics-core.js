@@ -27,6 +27,7 @@
   // allowlisting, and public counts. IDs are stable — never rename them,
   // or a removed listing could not be restored.
   var EXISTING_LISTINGS = [
+    { id: "existing-1953-ford-custom-sedan", title: "1953 Ford Custom Sedan", price: 7300, category: "Classic Cars", image: "img/ford53-1.jpg" },
     { id: "existing-apex-3224", title: "Apex 3224", price: 75000, category: "Mobile Stages", image: "img/apex3224-1.jpg" },
     { id: "existing-stageline-sl225", title: "Stageline SL225", price: 92800, category: "Mobile Stages", image: "img/sl225-1.jpg" },
     { id: "existing-2024-forest-river-solera-22nc", title: "2024 Forest River Solera 22NC", price: 14000, category: "RVs", image: "img/solera24-1.jpg" },
@@ -66,7 +67,7 @@
   // DW Dec 27 2026: remove all classic cars except Model A (C10 is dynamic).
   // Restorable: listings/photos remain in source; remove IDs here to restore.
   var DEFAULT_HIDDEN_IDS = EXISTING_LISTINGS.filter(function (l) {
-    return l.category === "Classic Cars" && l.id !== "existing-1931-ford-model-a-pickup" && l.id !== "existing-1970-plymouth-road-runner" && l.id !== "existing-1967-pontiac-firebird" && l.id !== "existing-1967-chevrolet-chevelle-ss" && l.id !== "existing-1964-ford-galaxie-country-sedan";
+    return l.category === "Classic Cars" && l.id !== "existing-1931-ford-model-a-pickup" && l.id !== "existing-1970-plymouth-road-runner" && l.id !== "existing-1967-pontiac-firebird" && l.id !== "existing-1967-chevrolet-chevelle-ss" && l.id !== "existing-1964-ford-galaxie-country-sedan" && l.id !== "existing-1953-ford-custom-sedan";
   }).map(function (l) { return l.id; }).concat([
     // DW Dec 28 2026: remove both green Tundras (Mumford + Alpine) from
     // Auction; white Navasota Tundra stays. Restorable: remove IDs here.
