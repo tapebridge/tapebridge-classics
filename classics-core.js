@@ -18,7 +18,7 @@
   var TAB_PLACEHOLDERS = {
     "Vehicles": { label: "Vehicle", title: "Example: 1976 Ford F-100", price: "Example: $8,500" },
     "RVs": { label: "RV", title: "Example: 2019 Forest River Grey Wolf", price: "Example: $6,500" },
-    "Stages": { label: "Stage", title: "Example: Stageline SL100", price: "Example: $115,000" },
+    "Stages": { label: "Stage", title: "Example: Stageline SL100", price: "Example: $50,000" },
     "Auction": { label: "Auction vehicle", title: "Example: 2008 Toyota Tundra", price: "Example: $6,800" }
   };
 
@@ -58,7 +58,7 @@
     { id: "existing-1947-willys-cj-2a", title: "1947 Willys CJ-2A", price: 9800, category: "Classic Cars", image: "img/willys-1.jpg" },
     { id: "existing-2019-forest-river-grey-wolf-limited", title: "2019 Forest River Grey Wolf Limited", price: 6500, category: "RVs", image: "img/greywolf-9.jpg" },
     { id: "existing-stageline-sl75", title: "Stageline SL75", price: 65000, category: "Mobile Stages", image: "img/sl75.jpg" },
-    { id: "existing-stageline-sl100", title: "Stageline SL100", price: 115000, category: "Mobile Stages", image: "img/sl100.jpg" },
+    { id: "existing-stageline-sl100", title: "Stageline SL100", price: 50000, category: "Mobile Stages", image: "img/sl100.jpg" },
     { id: "existing-stageline-sl260", title: "Stageline SL260", price: 160000, category: "Mobile Stages", image: "img/sl260.webp" },
     { id: "existing-stageline-sl320", title: "Stageline SL320", price: 290000, category: "Mobile Stages", image: "img/sl320.jpg" }
   ];
@@ -77,8 +77,14 @@
   // DW Dec 28 2026: white Navasota Tundra sold. Code-side default until
   // the classics-owner backend allowlist deploy catches up; backend sold
   // rows merge with this list in classics-dynamic.js.
+  // DW Dec 29 2026: all stages sold except SL100 (now $50,000).
   var DEFAULT_SOLD_IDS = [
-    "existing-2008-toyota-tundra-navasota"
+    "existing-2008-toyota-tundra-navasota",
+    "existing-stageline-sl75",
+    "existing-stageline-sl260",
+    "existing-stageline-sl320",
+    "existing-stageline-sl225",
+    "existing-apex-3224"
   ];
   var HIDDEN_DYNAMIC_IDS = [
     "6dd6b9b1-9885-486e-9832-94b5b3c4894f",

@@ -85,7 +85,7 @@ check("placeholders are labelled examples with per-tab prices", () => {
   assert.equal(core.TAB_PLACEHOLDERS["Vehicles"].price, "Example: $8,500");
   assert.equal(core.TAB_PLACEHOLDERS["RVs"].price, "Example: $6,500");
   assert.equal(core.TAB_PLACEHOLDERS["Stages"].title, "Example: Stageline SL100");
-  assert.equal(core.TAB_PLACEHOLDERS["Stages"].price, "Example: $115,000");
+  assert.equal(core.TAB_PLACEHOLDERS["Stages"].price, "Example: $50,000");
   for (const tab of ["Vehicles", "RVs", "Stages"]) {
     assert.ok(core.TAB_PLACEHOLDERS[tab].title.startsWith("Example: "));
     assert.ok(core.TAB_PLACEHOLDERS[tab].price.startsWith("Example: "));
@@ -102,7 +102,9 @@ check("existing listings metadata is the 34 hardcoded listings", () => {
     assert.ok(core.CATEGORIES.includes(l.category), l.id);
     assert.ok(l.title.length > 0 && l.price > 0 && l.image.startsWith("img/"), l.id);
   }
-  assert.equal(core.existingById("existing-stageline-sl100").price, 115000);
+  assert.equal(core.existingById("existing-stageline-sl100").price, 50000);
+  for (const id of ["existing-stageline-sl75","existing-stageline-sl260","existing-stageline-sl320","existing-stageline-sl225","existing-apex-3224"]) assert.ok(core.DEFAULT_SOLD_IDS.includes(id), id);
+  assert.ok(!core.DEFAULT_SOLD_IDS.includes("existing-stageline-sl100"));
   assert.equal(core.existingById("existing-2019-forest-river-grey-wolf-limited").category, "RVs");
 });
 
