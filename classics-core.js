@@ -64,16 +64,13 @@
   ];
   var BASE_COUNTS = { "Classic Cars": 0, "RVs": 0, "Mobile Stages": 0, "Auction": 0 };
   EXISTING_LISTINGS.forEach(function (l) { BASE_COUNTS[l.category]++; });
-  // DW Dec 27 2026: remove all classic cars except Model A (C10 is dynamic).
-  // Restorable: listings/photos remain in source; remove IDs here to restore.
+  // DW Dec 29 2026: hide all cars except the 1976 Chevrolet C10 (dynamic,
+  // a2a40c36) and the 1953 Ford Custom Sedan; remove Auction listings.
+  // Restorable: listings/photos remain in source; relax this filter /
+  // remove IDs from HIDDEN_DYNAMIC_IDS below to restore.
   var DEFAULT_HIDDEN_IDS = EXISTING_LISTINGS.filter(function (l) {
-    return l.category === "Classic Cars" && l.id !== "existing-1931-ford-model-a-pickup" && l.id !== "existing-1970-plymouth-road-runner" && l.id !== "existing-1967-pontiac-firebird" && l.id !== "existing-1967-chevrolet-chevelle-ss" && l.id !== "existing-1964-ford-galaxie-country-sedan" && l.id !== "existing-1953-ford-custom-sedan";
-  }).map(function (l) { return l.id; }).concat([
-    // DW Dec 28 2026: remove both green Tundras (Mumford + Alpine) from
-    // Auction; white Navasota Tundra stays. Restorable: remove IDs here.
-    "existing-2008-toyota-tundra",
-    "existing-2008-toyota-tundra-alpine"
-  ]);
+    return (l.category === "Classic Cars" && l.id !== "existing-1953-ford-custom-sedan") || l.category === "Auction";
+  }).map(function (l) { return l.id; });
   // DW Dec 28 2026: white Navasota Tundra sold. Code-side default until
   // the classics-owner backend allowlist deploy catches up; backend sold
   // rows merge with this list in classics-dynamic.js.
@@ -88,6 +85,9 @@
     "existing-apex-3224"
   ];
   var HIDDEN_DYNAMIC_IDS = [
+    // DW Dec 29 2026: hide owner-posted Cutlass + 'Cuda (C10 stays).
+    "d974bf13-6d53-4884-8019-b3aa342b4152",
+    "b691641c-f574-4a01-b6b3-9c0d0592a076",
     "6dd6b9b1-9885-486e-9832-94b5b3c4894f",
     "ba45d3e6-3da7-405a-adb4-23e1c8e68fe1",
     "f05eee43-4e54-4ca8-a528-7eff42c38c06"
@@ -265,7 +265,7 @@
       if (existing && counts[existing.category] > 0) counts[existing.category]--;
     });
     (dynamicListings || []).forEach(function (l) {
-      if (HIDDEN_DYNAMIC_IDS.indexOf(l.id) !== -1) return;
+      if (HIDDEN_DYNAMIC_IDS.indexOf(l.id) !== -1 || l.category === "Auction") return;
       if (l.status && l.status !== "live") return;
       if (counts.hasOwnProperty(l.category)) counts[l.category]++;
     });

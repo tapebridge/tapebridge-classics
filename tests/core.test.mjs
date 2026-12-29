@@ -72,7 +72,7 @@ check("countsWith adds dynamic live listings per category, ignores sold", () => 
     { category: "Mobile Stages", status: "live" },
     { category: "RVs", status: "sold" },
   ]);
-  assert.deepEqual(c, { "Classic Cars": 7, "RVs": 5, "Mobile Stages": 7, "Auction": 1, All: 20 });
+  assert.deepEqual(c, { "Classic Cars": 2, "RVs": 5, "Mobile Stages": 7, "Auction": 0, All: 14 });
 });
 
 check("formatPrice", () => {
@@ -119,14 +119,14 @@ check("hide allowlist accepts only existing listing IDs", () => {
 
 check("countsWith subtracts hidden existing listings per category", () => {
   assert.deepEqual(core.countsWith([], []),
-    { "Classic Cars": 6, "RVs": 5, "Mobile Stages": 6, "Auction": 1, All: 18 });
+    { "Classic Cars": 1, "RVs": 5, "Mobile Stages": 6, "Auction": 0, All: 12 });
   assert.deepEqual(core.countsWith([], ["existing-1976-ford-f-100"]),
-    { "Classic Cars": 6, "RVs": 5, "Mobile Stages": 6, "Auction": 1, All: 18 });
+    { "Classic Cars": 1, "RVs": 5, "Mobile Stages": 6, "Auction": 0, All: 12 });
   assert.deepEqual(
     core.countsWith(
       [{ category: "RVs", status: "live" }],
       ["existing-2019-forest-river-grey-wolf-limited", "existing-stageline-sl75", "existing-stageline-sl75", "bogus-id"]),
-    { "Classic Cars": 6, "RVs": 5, "Mobile Stages": 5, "Auction": 1, All: 17 });
+    { "Classic Cars": 1, "RVs": 5, "Mobile Stages": 5, "Auction": 0, All: 11 });
   // Hiding everything floors at zero, never negative.
   const all = core.EXISTING_LISTINGS.map((l) => l.id);
   assert.deepEqual(core.countsWith([], all),
