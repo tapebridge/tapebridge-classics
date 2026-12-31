@@ -45,8 +45,8 @@ check("cardHtml matches existing card structure", () => {
   assert.ok(html.includes(">Reserve</a>"));
   assert.ok(!html.includes("Reserve with $"));
   assert.ok(html.includes("buy.stripe.com"));
-  assert.ok(html.includes("Full price must be paid before the stage is delivered and title transferred"));
-  assert.ok(html.includes("holds the buyer's money in escrow until delivery"));
+  assert.ok(!html.toLowerCase().includes("escrow"), "no escrow on listings");
+  assert.ok(!html.includes("$2,500"), "no deposit amount on listings");
 });
 
 check("single-photo card uses Tap to view badge and no thumbnail strip", () => {
