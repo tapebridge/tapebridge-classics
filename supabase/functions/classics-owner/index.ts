@@ -15,12 +15,17 @@ const BUCKET = "classics-photos";
 const ALLOWED_ORIGINS = new Set([
   "https://tapebridgeclassics.com",
   "https://www.tapebridgeclassics.com",
+  "https://tbmobilestages.com",
+  "https://www.tbmobilestages.com",
+  "https://muscleclassicstx.com",
+  "https://www.muscleclassicstx.com",
   "http://localhost:8000",
   "http://127.0.0.1:8000",
 ]);
 const CATEGORIES = new Set(["Classic Cars", "RVs", "Mobile Stages", "Auction"]);
 const TAB_TO_CATEGORY: Record<string, string> = {
   Vehicles: "Classic Cars",
+  Cars: "Classic Cars",
   RVs: "RVs",
   Stages: "Mobile Stages",
   Auction: "Auction",
